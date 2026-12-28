@@ -1,5 +1,3 @@
-
-
 <!DOCTYPE html>
 <html lang="ar" dir="rtl">
 <head>
@@ -19,655 +17,664 @@
       --warn: #B45309;
       --urgent: #B91C1C;
     }
-
     * { box-sizing: border-box; }
     body {
       margin: 0;
-      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, Tahoma, sans-serif;
       background: var(--bg);
       color: var(--charcoal);
       line-height: 1.6;
     }
-
     header {
-      background: var(--card);
-      border-bottom: 3px solid var(--crimson);
-      padding: 14px 20px;
-      position: sticky;
-      top: 0;
-      z-index: 20;
+      background: linear-gradient(135deg, var(--crimson-dark), var(--crimson));
+      color: #fff;
+      padding: 18px 20px;
     }
-
-    .header-inner {
-      max-width: 1180px;
+    .wrap {
+      max-width: 1020px;
       margin: 0 auto;
+      padding: 18px;
+    }
+    .topbar {
       display: flex;
       flex-wrap: wrap;
-      gap: 12px;
       align-items: center;
       justify-content: space-between;
+      gap: 12px;
     }
-
     .brand {
       display: flex;
       align-items: center;
       gap: 12px;
     }
-
-    .logo-box {
-      width: 48px;
-      height: 48px;
-      background: var(--crimson);
-      color: #fff;
-      border-radius: 8px;
+    .logo {
+      width: 46px;
+      height: 46px;
+      border-radius: 12px;
+      background: rgba(255,255,255,0.18);
       display: grid;
       place-items: center;
-      font-weight: 700;
-      font-size: 13px;
-      letter-spacing: 0.5px;
+      font-weight: 800;
+      font-size: 18px;
+      border: 1px solid rgba(255,255,255,0.35);
     }
-
-    .brand h1 { margin: 0; font-size: 18px; }
-    .brand p { margin: 0; font-size: 12px; color: var(--slate); }
-
-    .controls {
+    .brand h1 { margin: 0; font-size: 20px; }
+    .brand p { margin: 2px 0 0; font-size: 13px; opacity: 0.92; }
+    .controls-top {
       display: flex;
       flex-wrap: wrap;
       gap: 8px;
       align-items: center;
     }
-
-    select, button, input[type="text"], textarea {
-      font-family: inherit;
-      font-size: 14px;
-      border-radius: 8px;
+    select, button, input[type="text"] {
+      font: inherit;
+      border-radius: 10px;
       border: 1px solid var(--border);
-      padding: 8px 12px;
+      padding: 9px 12px;
+    }
+    header select {
       background: #fff;
       color: var(--charcoal);
+      font-weight: 600;
+      cursor: pointer;
     }
-
-    button {
+    .grid {
+      display: grid;
+      grid-template-columns: 1.05fr 0.95fr;
+      gap: 18px;
+      margin-top: 18px;
+    }
+    @media (max-width: 820px) {
+      .grid { grid-template-columns: 1fr; }
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.03);
+    }
+    .card h2 {
+      margin: 0 0 10px;
+      font-size: 17px;
+      color: var(--crimson-dark);
+    }
+    .modes {
+      display: flex;
+      gap: 8px;
+      margin-bottom: 12px;
+    }
+    .mode-btn {
+      flex: 1;
+      background: #fff;
+      color: var(--charcoal);
       cursor: pointer;
       font-weight: 600;
-      transition: 0.15s ease;
     }
-
-    button.primary {
+    .mode-btn.active {
       background: var(--crimson);
       color: #fff;
       border-color: var(--crimson);
     }
-    button.primary:hover { background: var(--crimson-dark); }
-
-    button.ghost {
-      background: #fff;
-      color: var(--charcoal);
-    }
-    button.ghost.active {
-      background: var(--charcoal);
-      color: #fff;
-      border-color: var(--charcoal);
-    }
-
-    main {
-      max-width: 1180px;
-      margin: 20px auto;
-      padding: 0 16px 40px;
-      display: grid;
-      gap: 16px;
-    }
-
-    .card {
-      background: var(--card);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      padding: 18px;
-    }
-
-    .grid-2 {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
-      gap: 16px;
-    }
-
-    .verification-bar {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      align-items: center;
-      justify-content: space-between;
-      background: #FFF5F5;
-      border: 1px solid #F3C6C8;
-      border-radius: 10px;
-      padding: 12px 14px;
-    }
-
-    .badge {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      font-size: 12px;
-      font-weight: 700;
-    }
-    .badge.draft { background: #FEF3C7; color: var(--warn); }
-    .badge.signed { background: #DCFCE7; color: var(--ok); }
-    .badge.status-ok { background: #DCFCE7; color: var(--ok); }
-    .badge.status-ab { background: #FEF3C7; color: var(--warn); }
-    .badge.status-ur { background: #FEE2E2; color: var(--urgent); }
-
-    .upload-box {
+    .dropzone {
       border: 2px dashed #CBD5E1;
-      border-radius: 12px;
+      border-radius: 14px;
       padding: 18px;
       text-align: center;
       background: #FAFAFB;
+      cursor: pointer;
     }
-
-    .canvas-wrap {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
-      gap: 12px;
-      margin-top: 12px;
+    .dropzone:hover { border-color: var(--crimson); }
+    .preview-box {
+      margin-top: 14px;
+      display: none;
+      text-align: center;
     }
-
-    canvas {
-      width: 100%;
-      height: 220px;
-      object-fit: contain;
-      background: #111;
-      border-radius: 8px;
+    .preview-box img {
+      max-width: 100%;
+      max-height: 280px;
+      border-radius: 12px;
       border: 1px solid var(--border);
     }
-
-    .checks {
+    .fields {
       display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
-      gap: 8px;
-      margin: 10px 0;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 12px;
     }
-
-    .check-item {
+    @media (max-width: 560px) {
+      .fields { grid-template-columns: 1fr; }
+    }
+    label { display: block; font-size: 13px; color: var(--slate); margin-bottom: 4px; }
+    .actions {
       display: flex;
-      align-items: center;
+      flex-wrap: wrap;
       gap: 8px;
-      padding: 8px 10px;
+      margin-top: 14px;
+    }
+    .btn-primary {
+      background: var(--crimson);
+      color: #fff;
+      border-color: var(--crimson);
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .btn-primary:hover { background: var(--crimson-dark); }
+    .btn-sec {
+      background: #fff;
+      color: var(--charcoal);
+      cursor: pointer;
+      font-weight: 600;
+    }
+    .status-banner {
+      padding: 12px 14px;
+      border-radius: 12px;
+      font-weight: 700;
+      margin-bottom: 12px;
+      border: 1px solid transparent;
+    }
+    .st-idle { background: #F1F5F9; color: #334155; border-color: #CBD5E1; }
+    .st-ok { background: #ECFDF5; color: var(--ok); border-color: #A7F3D0; }
+    .st-warn { background: #FFFBEB; color: var(--warn); border-color: #FDE68A; }
+    .st-urgent { background: #FEF2F2; color: var(--urgent); border-color: #FECACA; }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin: 12px 0;
+    }
+    .metric {
+      background: #F8F9FA;
       border: 1px solid var(--border);
-      border-radius: 8px;
-      background: #FAFAFB;
-      font-size: 13px;
+      border-radius: 12px;
+      padding: 10px 12px;
     }
-
-    .disclaimer {
+    .metric .k { font-size: 12px; color: var(--slate); }
+    .metric .v { font-size: 17px; font-weight: 800; margin-top: 2px; }
+    .report-box {
+      white-space: pre-line;
+      background: #F8F9FA;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px;
+      font-size: 14px;
+      min-height: 150px;
+    }
+    .note-small {
       font-size: 12px;
       color: var(--slate);
-      border-top: 1px solid var(--border);
-      padding-top: 10px;
-      margin-top: 12px;
+      margin-top: 10px;
     }
-
-    .voice-note {
-      font-size: 12px;
-      color: var(--slate);
+    .toast {
       margin-top: 8px;
+      font-size: 13px;
+      color: var(--crimson-dark);
+      font-weight: 600;
+      min-height: 20px;
     }
-
-    .hidden { display: none !important; }
-
     @media print {
-      header, .no-print { display: none !important; }
-      body { background: #fff; }
-      .card { border: 1px solid #ccc; break-inside: avoid; }
+      header, .left-col, .actions, .toast { display: none !important; }
+      .grid { grid-template-columns: 1fr; }
+      .card { border: none; box-shadow: none; }
     }
   </style>
 </head>
 <body>
   <header>
-    <div class="header-inner">
+    <div class="wrap topbar">
       <div class="brand">
-        <div class="logo-box">RV</div>
+        <div class="logo">RV</div>
         <div>
-          <h1 id="t-appTitle">RowadVision</h1>
-          <p id="t-orgName">مجمع علاج الرواد الطبي — فحص الجودة والفرز الأولي</p>
+          <h1 data-i18n="appTitle">RowadVision</h1>
+          <p data-i18n="appSubtitle">مجمع علاج الرواد الطبي — فحص جودة الأشعة والفرز الأولي</p>
         </div>
       </div>
-
-      <div class="controls no-print">
+      <div class="controls-top">
         <select id="langSelect" aria-label="Language">
-          <option value="ar">العربية</option>
-          <option value="en">English</option>
-          <option value="fr">Français</option>
-          <option value="ur">اردو</option>
-          <option value="id">Bahasa Indonesia</option>
-          <option value="tl">Tagalog</option>
+          <option value="ar">العربية (AR)</option>
+          <option value="en">English (EN)</option>
+          <option value="fr">Français (FR)</option>
+          <option value="ur">اردو / پاکستان (UR)</option>
+          <option value="sw">Kiswahili / Africa (SW)</option>
         </select>
-        <button class="ghost active" id="modePhysicianBtn" type="button">وضع الطبيب</button>
-        <button class="ghost" id="modePatientBtn" type="button">نسخة المراجع</button>
-        <button class="ghost" id="speakBtn" type="button">🔊 قراءة صوتية</button>
-        <button class="ghost hidden" id="stopSpeakBtn" type="button">⏹ إيقاف</button>
-        <button class="primary" id="printPdfBtn" type="button">تصدير / طباعة PDF</button>
-        <button class="ghost" id="exportPngBtn" type="button">حفظ PNG</button>
       </div>
     </div>
   </header>
 
-  <main id="reportRoot">
-    <!-- Verification Pass -->
-    <section class="card verification-bar">
-      <div>
-        <strong id="t-sessionLabel">رقم الجلسة:</strong>
-        <code id="sessionId">RV-2026-8492</code>
-        <span id="signBadge" class="badge draft">مسودة استرشادية — غير معتمدة</span>
+  <main class="wrap grid">
+    <section class="card left-col">
+      <div class="modes">
+        <button type="button" class="mode-btn active" id="modeDoctor" data-i18n="modeDoctor">عرض الطبيب</button>
+        <button type="button" class="mode-btn" id="modePatient" data-i18n="modePatient">عرض المريض</button>
       </div>
-      <div id="signMeta" style="font-size: 13px; color: var(--slate);">
-        المعالجة محلية 100% داخل المتصفح
+
+      <h2 data-i18n="uploadTitle">رفع صورة الأشعة للفحص</h2>
+      <div class="dropzone" id="dropzone">
+        <div id="dropText" data-i18n="dropHint">اضغط هنا لاختيار صورة (PNG / JPG / WEBP) أو اسحبها إلى هنا</div>
+        <input type="file" id="fileInput" accept="image/*" hidden />
       </div>
+
+      <div class="preview-box" id="previewBox">
+        <img id="previewImg" alt="Preview" />
+      </div>
+
+      <div class="fields">
+        <div>
+          <label for="caseId" data-i18n="caseLabel">رقم الجلسة / الحالة</label>
+          <input type="text" id="caseId" placeholder="RV-2026-001" />
+        </div>
+        <div>
+          <label for="modality" data-i18n="modalityLabel">نوع الفحص</label>
+          <input type="text" id="modality" placeholder="X-Ray / CT" />
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="button" class="btn-primary" id="runBtn" data-i18n="runBtn">تشغيل الفحص وتوليد التقرير</button>
+        <button type="button" class="btn-sec" id="demoBtn" data-i18n="demoBtn">تجربة صورة افتراضية</button>
+        <button type="button" class="btn-sec" id="clearBtn" data-i18n="clearBtn">مسح</button>
+      </div>
+
+      <p class="note-small" data-i18n="privacyNote">
+        المعالجة تتم بالكامل محلياً داخل المتصفح ولا يتم إرسال الصور إلى خوادم خارجية. أداة مساندة ولا تغني عن التشخيص الطبي.
+      </p>
     </section>
 
-    <!-- Upload & QC -->
-    <section class="card grid-2">
-      <div>
-        <h2 id="t-uploadTitle" style="margin-top:0;">رفع صورة الأشعة وفحص الجودة</h2>
-        <div class="upload-box no-print">
-          <input type="file" id="fileInput" accept="image/*" />
-          <div style="margin-top: 10px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
-            <button type="button" class="primary" id="simNormalBtn">تجربة: سليم</button>
-            <button type="button" class="ghost" id="simAbnormalBtn">تجربة: غير سليم</button>
-            <button type="button" class="ghost" id="simUrgentBtn">تجربة: مراجعة فورية</button>
-          </div>
+    <section class="card">
+      <h2 data-i18n="reportTitle">تقرير الجودة والفرز الأولي</h2>
+      <div class="status-banner st-idle" id="statusBanner" data-i18n="statusIdle">بانتظار رفع صورة أو تشغيل الفحص التجريبي</div>
+
+      <div class="metrics">
+        <div class="metric">
+          <div class="k" data-i18n="mRes">الأبعاد</div>
+          <div class="v" id="mResVal">—</div>
         </div>
-        <div class="canvas-wrap">
-          <div>
-            <small id="t-origLabel">الصورة الأصلية</small>
-            <canvas id="origCanvas" width="420" height="260"></canvas>
-          </div>
-          <div>
-            <small id="t-heatLabel">خريطة التباين الاسترشادية</small>
-            <canvas id="heatCanvas" width="420" height="260"></canvas>
-          </div>
+        <div class="metric">
+          <div class="k" data-i18n="mBright">السطوع</div>
+          <div class="v" id="mBrightVal">—</div>
+        </div>
+        <div class="metric">
+          <div class="k" data-i18n="mContrast">التباين</div>
+          <div class="v" id="mContrastVal">—</div>
+        </div>
+        <div class="metric">
+          <div class="k" data-i18n="mSharp">الحدة</div>
+          <div class="v" id="mSharpVal">—</div>
         </div>
       </div>
 
-      <div>
-        <h2 id="t-summaryTitle" style="margin-top:0;">ملخص التقييم</h2>
-        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
-          <span id="statusBadge" class="badge status-ok">سليم</span>
-          <span id="calibScore" style="font-size:13px; color:var(--slate);">QC: 91%</span>
-        </div>
-        <ul id="qcMetrics" style="margin:0 0 12px; padding-inline-start:18px; font-size:14px;">
-          <li>—</li>
-          <li>أداة فرز أولية داعمة للقرار؛ يُنصح بمراجعة الطبيب للتأكيد.</li>
-        </ul>
-        <div id="physicianNoteView" style="background:#F8F9FA; border:1px solid var(--border); border-radius:8px; padding:10px; font-size:14px;">
-          <strong id="t-noteViewLabel">ملاحظة المراجعة:</strong> <span id="noteTextView">أداة فرز أولية داعمة للقرار؛ يُنصح بمراجعة الطبيب للتأكيد.</span>
-        </div>
-        <div id="voiceStatus" class="voice-note no-print"></div>
-        <div class="disclaimer" id="t-disclaimer">
-          تنويه: هذا النظام يدعم ضبط الجودة والفرز الأولي المرجعي ولا يغني عن التشخيص الطبي النهائي المعتمد.
-        </div>
-      </div>
-    </section>
+      <div class="report-box" id="reportBox" data-i18n="reportEmpty">سيظهر هنا التقرير التفصيلي وحالة الفرز بعد فحص الصورة.</div>
 
-    <!-- Physician Mode -->
-    <section class="card" id="physicianSection">
-      <h2 id="t-physTitle" style="margin-top:0;">تعديل واعتماد الطبيب</h2>
-      <div class="grid-2">
-        <div>
-          <label for="statusSelect"><strong id="t-statusLabel">الحالة:</strong></label><br />
-          <select id="statusSelect" style="width:100%; margin-top:6px;">
-            <option value="ok">سليم</option>
-            <option value="abnormal">غير سليم</option>
-            <option value="urgent">غير سليم — مراجعة الطبيب فوراً</option>
-          </select>
-        </div>
-        <div>
-          <label for="doctorNameInput"><strong id="t-docLabel">اسم / رمز الطبيب المعتمد:</strong></label><br />
-          <input type="text" id="doctorNameInput" placeholder="د. ..." style="width:100%; margin-top:6px;" />
-        </div>
+      <div class="actions">
+        <button type="button" class="btn-sec" id="speakBtn" data-i18n="speakBtn">نطق التقرير</button>
+        <button type="button" class="btn-sec" id="stopSpeakBtn" data-i18n="stopSpeakBtn">إيقاف الصوت</button>
+        <button type="button" class="btn-sec" id="copyBtn" data-i18n="copyBtn">نسخ التقرير</button>
+        <button type="button" class="btn-sec" id="printBtn" data-i18n="printBtn">طباعة</button>
       </div>
-
-      <div style="margin-top:14px;">
-        <strong id="t-findingsLabel">الأنماط الاحتمالية (اختياري):</strong>
-        <div class="checks" id="findingsChecks">
-          <label class="check-item"><input type="checkbox" value="fracture" /> <span data-f="fracture">كسر</span></label>
-          <label class="check-item"><input type="checkbox" value="inflammation" /> <span data-f="inflammation">التهاب</span></label>
-          <label class="check-item"><input type="checkbox" value="rickets" /> <span data-f="rickets">كساح</span></label>
-          <label class="check-item"><input type="checkbox" value="osteoporosis" /> <span data-f="osteoporosis">هشاشة</span></label>
-          <label class="check-item"><input type="checkbox" value="other" id="otherFindingCheckbox" /> <span data-f="other">آخر</span></label>
-        </div>
-        <div id="otherFindingWrap" class="hidden" style="margin-top:8px;">
-          <label for="otherFindingInput"><strong id="t-otherLabel">تحديد نمط آخر:</strong></label>
-          <input type="text" id="otherFindingInput" placeholder="اكتب الملاحظة أو النمط الآخر..." style="width:100%; margin-top:6px;" />
-        </div>
-      </div>
-
-      <div style="margin-top:14px;">
-        <label for="noteInput"><strong id="t-noteLabel">ملاحظة الطبيب:</strong></label>
-        <textarea id="noteInput" rows="2" style="width:100%; margin-top:6px;">أداة فرز أولية داعمة للقرار؛ يُنصح بمراجعة الطبيب للتأكيد.</textarea>
-      </div>
-
-      <div class="no-print" style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
-        <button type="button" class="primary" id="signOffBtn">اعتماد التقرير</button>
-        <button type="button" class="ghost" id="unlockDraftBtn">إعادة إلى مسودة</button>
-      </div>
-    </section>
-
-    <!-- Patient Mode -->
-    <section class="card hidden" id="patientSection">
-      <h2 id="t-patTitle" style="margin-top:0;">نسخة المراجع الذكية</h2>
-      <div class="grid-2">
-        <div>
-          <label for="requestReason"><strong id="t-reasonLabel">سبب طلب التقرير:</strong></label>
-          <select id="requestReason" style="width:100%; margin-top:6px;">
-            <option value="followup">متابعة طبية</option>
-            <option value="record">ملف شخصي</option>
-            <option value="insurance">استفسار تأمين</option>
-          </select>
-          <div id="routingBox" style="margin-top:12px; padding:12px; border-radius:8px; background:#F8F9FA; border:1px solid var(--border);"></div>
-        </div>
-        <div>
-          <strong id="t-glossaryTitle">قاموس مبسّط للمراجع</strong>
-          <ul style="margin:8px 0 0; padding-inline-start:18px; font-size:14px;">
-            <li id="t-gl1"><strong>جودة الصورة:</strong> وضوح الإضاءة والتباين لإمكانية قراءتها.</li>
-            <li id="t-gl2"><strong>مؤشر المواءمة:</strong> درجة تطابق الفحص مع النطاق المرجعي.</li>
-            <li id="t-gl3"><strong>الأنماط الاحتمالية:</strong> نقاط استرشادية يراجعها الطبيب للتأكيد.</li>
-          </ul>
-        </div>
-      </div>
+      <div class="toast" id="toast"></div>
     </section>
   </main>
 
+  <canvas id="qcCanvas" hidden></canvas>
+
   <script>
-    const i18n = {
+    const I18N = {
       ar: {
-        dir: "rtl", appTitle: "RowadVision", orgName: "مجمع علاج الرواد الطبي — فحص الجودة والفرز الأولي",
-        print: "تصدير / طباعة PDF", png: "حفظ PNG", physBtn: "وضع الطبيب", patBtn: "نسخة المراجع",
-        speak: "🔊 قراءة صوتية", stopSpeak: "⏹ إيقاف",
-        voiceFallback: "تم تشغيل القراءة الصوتية (قد يختلف توفر بعض الأصوات حسب الجهاز).",
-        voiceUnsupported: "المتصفح الحالي لا يدعم القراءة الصوتية.",
-        ok: "سليم", abnormal: "غير سليم", urgent: "غير سليم — مراجعة الطبيب فوراً",
-        draft: "مسودة استرشادية — غير معتمدة", signed: "معتمد بعد مراجعة الطبيب",
-        findings: { fracture: "كسر", inflammation: "التهاب", rickets: "كساح", osteoporosis: "هشاشة", other: "آخر" },
-        otherLabel: "تحديد نمط آخر:", otherPlaceholder: "اكتب الملاحظة أو النمط الآخر..."
+        dir: "rtl", voice: "ar-SA",
+        appTitle: "RowadVision",
+        appSubtitle: "مجمع علاج الرواد الطبي — فحص جودة الأشعة والفرز الأولي",
+        modeDoctor: "عرض الطبيب", modePatient: "عرض المريض",
+        uploadTitle: "رفع صورة الأشعة للفحص",
+        dropHint: "اضغط هنا لاختيار صورة (PNG / JPG / WEBP) أو اسحبها إلى هنا",
+        caseLabel: "رقم الجلسة / الحالة", modalityLabel: "نوع الفحص",
+        runBtn: "تشغيل الفحص وتوليد التقرير", demoBtn: "تجربة صورة افتراضية", clearBtn: "مسح",
+        privacyNote: "المعالجة تتم بالكامل محلياً داخل المتصفح ولا يتم إرسال الصور إلى خوادم خارجية. أداة مساندة ولا تغني عن التشخيص الطبي.",
+        reportTitle: "تقرير الجودة والفرز الأولي",
+        statusIdle: "بانتظار رفع صورة أو تشغيل الفحص التجريبي",
+        mRes: "الأبعاد", mBright: "السطوع", mContrast: "التباين", mSharp: "الحدة",
+        reportEmpty: "سيظهر هنا التقرير التفصيلي وحالة الفرز بعد فحص الصورة.",
+        speakBtn: "نطق التقرير", stopSpeakBtn: "إيقاف الصوت", copyBtn: "نسخ التقرير", printBtn: "طباعة",
+        needImage: "يرجى اختيار صورة أولاً أو الضغط على «تجربة صورة افتراضية».",
+        copied: "تم نسخ التقرير إلى الحافظة.",
+        noVoice: "محرك الصوت على هذا الجهاز لا يدعم هذه اللغة حالياً.",
+        qPass: "مقبولة للفحص (PASS)", qWarn: "تحتاج مراجعة جودة (REVIEW)", qUrgent: "غير مكتملة / إعادة تصوير (RETAKE)",
+        rHeader: "تقرير RowadVision", rCase: "الحالة", rMod: "الفحص", rStatus: "النتيجة",
+        rAdviceDoc: "التوصية السريرية: التحقق من التباين والحدود التشريحية قبل الاعتماد النهائي.",
+        rAdvicePat: "التوصية للمريض: تم فحص وضوح الصورة مبدئياً؛ يرجى مراجعة الطبيب المختص لقراءة التقرير."
       },
       en: {
-        dir: "ltr", appTitle: "RowadVision", orgName: "Rowad Al-Eilaj Medical Complex — QC & Triage",
-        print: "Export / Print PDF", png: "Save PNG", physBtn: "Physician Mode", patBtn: "Patient View",
-        speak: "🔊 Read Aloud", stopSpeak: "⏹ Stop",
-        voiceFallback: "Audio playback started (voice availability varies by device).",
-        voiceUnsupported: "This browser does not support speech synthesis.",
-        ok: "Normal", abnormal: "Abnormal", urgent: "Abnormal — Immediate Physician Review",
-        draft: "Advisory Draft — Unreviewed", signed: "Physician Signed & Approved",
-        findings: { fracture: "Fracture", inflammation: "Inflammation", rickets: "Rickets", osteoporosis: "Osteoporosis", other: "Other" },
-        otherLabel: "Specify other pattern:", otherPlaceholder: "Enter custom observation..."
+        dir: "ltr", voice: "en-US",
+        appTitle: "RowadVision",
+        appSubtitle: "Rowad Al-Eilaj Medical Complex — Radiological QC & Triage",
+        modeDoctor: "Physician View", modePatient: "Patient View",
+        uploadTitle: "Upload Radiological Image for QC",
+        dropHint: "Click to select an image (PNG / JPG / WEBP) or drag and drop here",
+        caseLabel: "Case / Session ID", modalityLabel: "Modality",
+        runBtn: "Run QC & Generate Report", demoBtn: "Try Demo Scan", clearBtn: "Clear",
+        privacyNote: "Processed locally in your browser with no external upload. Clinical support tool only; not a diagnostic replacement.",
+        reportTitle: "Quality Control & Triage Report",
+        statusIdle: "Waiting for an image or demo scan",
+        mRes: "Resolution", mBright: "Brightness", mContrast: "Contrast", mSharp: "Sharpness",
+        reportEmpty: "Detailed QC metrics and triage notes will appear here.",
+        speakBtn: "Speak Report", stopSpeakBtn: "Stop Audio", copyBtn: "Copy Report", printBtn: "Print",
+        needImage: "Please select an image first or click 'Try Demo Scan'.",
+        copied: "Report copied to clipboard.",
+        noVoice: "No speech synthesis voice is installed on this device for this language.",
+        qPass: "Acceptable Quality (PASS)", qWarn: "Needs Quality Review (REVIEW)", qUrgent: "Retake Recommended (RETAKE)",
+        rHeader: "RowadVision Report", rCase: "Case", rMod: "Modality", rStatus: "Status",
+        rAdviceDoc: "Clinical note: Verify anatomical borders and contrast prior to final sign-off.",
+        rAdvicePat: "Patient note: Preliminary image clarity checked; please consult your physician for interpretation."
       },
       fr: {
-        dir: "ltr", appTitle: "RowadVision", orgName: "Complexe Médical Rowad Al-Eilaj — CQ & Triage",
-        print: "Exporter / Imprimer PDF", png: "Enregistrer PNG", physBtn: "Mode Médecin", patBtn: "Vue Patient",
-        speak: "🔊 Lecture audio", stopSpeak: "⏹ Arrêter",
-        voiceFallback: "Lecture audio démarrée (disponibilité des voix selon l'appareil).",
-        voiceUnsupported: "Ce navigateur ne prend pas en charge la synthèse vocale.",
-        ok: "Normal", abnormal: "Anormal", urgent: "Anormal — Avis médical immédiat",
-        draft: "Brouillon indicatif — Non validé", signed: "Validé par le médecin",
-        findings: { fracture: "Fracture", inflammation: "Inflammation", rickets: "Rachitisme", osteoporosis: "Ostéoporose", other: "Autre" },
-        otherLabel: "Préciser un autre motif :", otherPlaceholder: "Saisir une observation..."
+        dir: "ltr", voice: "fr-FR",
+        appTitle: "RowadVision",
+        appSubtitle: "Complexe Médical Rowad Al-Eilaj — Contrôle Qualité & Triage",
+        modeDoctor: "Vue Médecin", modePatient: "Vue Patient",
+        uploadTitle: "Importer une image radiologique",
+        dropHint: "Cliquez pour choisir une image (PNG / JPG / WEBP) ou glissez-la ici",
+        caseLabel: "ID Cas / Session", modalityLabel: "Modalité",
+        runBtn: "Lancer le contrôle & rapport", demoBtn: "Essai image démo", clearBtn: "Effacer",
+        privacyNote: "Traitement 100 % local dans le navigateur. Outil d'aide clinique sans remplacer l'avis médical.",
+        reportTitle: "Rapport Qualité & Triage",
+        statusIdle: "En attente d'une image ou d'un essai",
+        mRes: "Dimensions", mBright: "Luminosité", mContrast: "Contraste", mSharp: "Netteté",
+        reportEmpty: "Le rapport détaillé et le statut de triage apparaîtront ici.",
+        speakBtn: "Lire le rapport", stopSpeakBtn: "Arrêter", copyBtn: "Copier", printBtn: "Imprimer",
+        needImage: "Veuillez importer une image ou cliquer sur « Essai image démo ».",
+        copied: "Rapport copié.",
+        noVoice: "Aucune voix synthétique n'est disponible pour cette langue sur cet appareil.",
+        qPass: "Qualité acceptable (PASS)", qWarn: "Revue qualité requise (REVIEW)", qUrgent: "Nouvelle acquisition (RETAKE)",
+        rHeader: "Rapport RowadVision", rCase: "Cas", rMod: "Examen", rStatus: "Statut",
+        rAdviceDoc: "Note clinique : vérifier le contraste et les repères avant validation.",
+        rAdvicePat: "Note patient : clarté vérifiée ; veuillez consulter votre médecin pour l'interprétation."
       },
       ur: {
-        dir: "rtl", appTitle: "RowadVision", orgName: "رواد العلاج میڈیکل کمپلیکس — معیار اور ابتدائی جانچ",
-        print: "PDF پرنٹ / محفوظ کریں", png: "PNG محفوظ کریں", physBtn: "ڈاکٹر موڈ", patBtn: "مراجع کا نسخہ",
-        speak: "🔊 آواز میں سنیں", stopSpeak: "⏹ روکیں",
-        voiceFallback: "آڈیو شروع ہو گئی ہے (آواز کی دستیابی آلہ پر منحصر ہے)۔",
-        voiceUnsupported: "یہ براؤزر صوتی پڑھنے کی سہولت نہیں دیتا۔",
-        ok: "نارمل", abnormal: "غیر نارمل", urgent: "غیر نارمل — فوری ڈاکٹر سے رجوع کریں",
-        draft: "ابتدائی مسودہ — غیر مصدقہ", signed: "ڈاکٹر سے تصدیق شدہ",
-        findings: { fracture: "فریکچر", inflammation: "سوزش", rickets: "سوکھا پن", osteoporosis: "ہڈیوں کی کمزوری", other: "دیگر" },
-        otherLabel: "دیگر کیفیت لکھیں:", otherPlaceholder: "ملاحظہ درج کریں..."
+        dir: "rtl", voice: "ur-PK",
+        appTitle: "RowadVision",
+        appSubtitle: "رواد العلاج میڈیکل کمپلیکس — ریڈیولوجی معیار اور ٹرائج",
+        modeDoctor: "ڈاکٹر ویو", modePatient: "مریض ویو",
+        uploadTitle: "معائنے کے لیے ایکسرے/تصویر اپ لوڈ کریں",
+        dropHint: "تصویر منتخب کرنے کے لیے کلک کریں یا یہاں ڈریگ کریں",
+        caseLabel: "کیس / سیشن نمبر", modalityLabel: "معائنے کی قسم",
+        runBtn: "چیک چلائیں اور رپورٹ بنائیں", demoBtn: "ڈیمو تصویر آزمائیں", clearBtn: "صاف کریں",
+        privacyNote: "تمام عمل براؤزر میں مقامی طور پر ہوتا ہے۔ یہ صرف معاون ٹول ہے، تشخیص کا نعم البدل نہیں۔",
+        reportTitle: "معیار اور ٹرائج رپورٹ",
+        statusIdle: "تصویر یا ڈیمو ٹیسٹ کا انتظار ہے",
+        mRes: "سائز", mBright: "چمک", mContrast: "تضاد", mSharp: "وضاحت",
+        reportEmpty: "تفصیلی رپورٹ اور درجہ بندی یہاں ظاہر ہوگی۔",
+        speakBtn: "رپورٹ سنیں", stopSpeakBtn: "آواز روکیں", copyBtn: "کاپی کریں", printBtn: "پرنٹ",
+        needImage: "براہ کرم پہلے تصویر منتخب کریں یا ڈیمو آزمائیں۔",
+        copied: "رپورٹ کاپی ہو گئی۔",
+        noVoice: "اس ڈیوائس پر اس زبان کی آواز دستیاب نہیں ہے۔",
+        qPass: "قابل قبول معیار (PASS)", qWarn: "نظر ثانی درکار (REVIEW)", qUrgent: "دوبارہ تصویر لیں (RETAKE)",
+        rHeader: "RowadVision رپورٹ", rCase: "کیس", rMod: "معائنہ", rStatus: "حیثیت",
+        rAdviceDoc: "طبی نوٹ: حتمی منظوری سے پہلے کنٹراسٹ اور تفصیلات کی تصدیق کریں۔",
+        rAdvicePat: "مریض کے لیے نوٹ: ابتدائی وضاحت جانچ لی گئی ہے، براہ کرم ڈاکٹر سے رجوع کریں۔"
       },
-      id: {
-        dir: "ltr", appTitle: "RowadVision", orgName: "Kompleks Medis Rowad Al-Eilaj — QC & Triase",
-        print: "Ekspor / Cetak PDF", png: "Simpan PNG", physBtn: "Mode Dokter", patBtn: "Tampilan Pasien",
-        speak: "🔊 Baca Keras", stopSpeak: "⏹ Berhenti",
-        voiceFallback: "Pemutaran suara dimulai (ketersediaan suara tergantung perangkat).",
-        voiceUnsupported: "Browser ini tidak mendukung pembacaan suara.",
-        ok: "Normal", abnormal: "Tidak Normal", urgent: "Tidak Normal — Segera Periksa Dokter",
-        draft: "Draf Anjuran — Belum Ditinjau", signed: "Disetujui Dokter",
-        findings: { fracture: "Fraktur", inflammation: "Inflamasi", rickets: "Rakhitis", osteoporosis: "Osteoporosis", other: "Lainnya" },
-        otherLabel: "Sebutkan pola lainnya:", otherPlaceholder: "Tulis catatan khusus..."
-      },
-      tl: {
-        dir: "ltr", appTitle: "RowadVision", orgName: "Rowad Al-Eilaj Medical Complex — QC at Triage",
-        print: "I-export / I-print PDF", png: "I-save PNG", physBtn: "Mode ng Doktor", patBtn: "View ng Pasyente",
-        speak: "🔊 Basahin nang Malakas", stopSpeak: "⏹ Ihinto",
-        voiceFallback: "Nagsimula ang pagbasa (depende sa device ang boses).",
-        voiceUnsupported: "Hindi suportado ng browser na ito ang text-to-speech.",
-        ok: "Normal", abnormal: "Hindi Normal", urgent: "Hindi Normal — Agarang Pagsusuri ng Doktor",
-        draft: "Draft — Hindi pa Nasusuri", signed: "Aprubado ng Doktor",
-        findings: { fracture: "Bali sa buto", inflammation: "Pamamaga", rickets: "Rickets", osteoporosis: "Osteoporosis", other: "Iba pa" },
-        otherLabel: "Tukuyin ang iba pang obserbasyon:", otherPlaceholder: "Ilagay ang tala..."
+      sw: {
+        dir: "ltr", voice: "sw-KE",
+        appTitle: "RowadVision",
+        appSubtitle: "Kituo cha Matibabu Rowad Al-Eilaj — Ukaguzi wa Picha na Uainishaji",
+        modeDoctor: "Mwonekano wa Daktari", modePatient: "Mwonekano wa Mgonjwa",
+        uploadTitle: "Pakia Picha ya Mionzi kwa Ukaguzi",
+        dropHint: "Bofya kuchagua picha (PNG / JPG / WEBP) au buruta hapa",
+        caseLabel: "Namba ya Kesi", modalityLabel: "Aina ya Kipimo",
+        runBtn: "Kagua na Tengeneza Ripoti", demoBtn: "Jaribu Picha ya Mfano", clearBtn: "Futa",
+        privacyNote: "Uchambuzi hufanyika ndani ya kivinjari pekee. Ni zana saidizi wala haibadilishi ushauri wa daktari.",
+        reportTitle: "Ripoti ya Ubora na Uainishaji",
+        statusIdle: "Inasubiri picha au jaribio la mfano",
+        mRes: "Vipimo", mBright: "Mwangaza", mContrast: "Tofauti", mSharp: "Ukali",
+        reportEmpty: "Ripoti kamili na hali ya uainishaji zitaonekana hapa.",
+        speakBtn: "Soma Ripoti", stopSpeakBtn: "Simamisha Sauti", copyBtn: "Nakili", printBtn: "Chapisha",
+        needImage: "Tafadhali chagua picha kwanza au bonyeza 'Jaribu Picha ya Mfano'.",
+        copied: "Ripoti imenakiliwa.",
+        noVoice: "Hakuna sauti ya lugha hii iliyosakinishwa kwenye kifaa hiki.",
+        qPass: "Ubora Unakubalika (PASS)", qWarn: "Inahitaji Ukaguzi (REVIEW)", qUrgent: "Rudia Picha (RETAKE)",
+        rHeader: "Ripoti ya RowadVision", rCase: "Kesi", rMod: "Kipimo", rStatus: "Hali",
+        rAdviceDoc: "Ushauri wa kitabibu: Thibitisha utofauti na mipaka kabla ya idhini ya mwisho.",
+        rAdvicePat: "Ushauri kwa mgonjwa: Uwazi wa awali umekaguliwa; wasiliana na daktari kwa tafsiri."
       }
     };
 
-    const speechLangMap = {
-      ar: "ar-SA",
-      en: "en-US",
-      fr: "fr-FR",
-      ur: "ur-PK",
-      id: "id-ID",
-      tl: "tl-PH"
-    };
+    let currentLang = "ar";
+    let currentMode = "doctor";
+    let loadedImg = null;
+    let lastMetrics = null;
 
-    const state = {
-      lang: "ar",
-      mode: "physician",
-      status: "ok",
-      signed: false,
-      doctor: "",
-      score: 91
-    };
+    const $ = (id) => document.getElementById(id);
 
-    const origCanvas = document.getElementById("origCanvas");
-    const heatCanvas = document.getElementById("heatCanvas");
-    const speakBtn = document.getElementById("speakBtn");
-    const stopSpeakBtn = document.getElementById("stopSpeakBtn");
-    const voiceStatus = document.getElementById("voiceStatus");
+    function applyLanguage(lang) {
+      currentLang = I18N[lang] ? lang : "ar";
+      const dict = I18N[currentLang];
+      document.documentElement.lang = currentLang;
+      document.documentElement.dir = dict.dir;
+      $("langSelect").value = currentLang;
 
-    function drawSample(type) {
-      const oCtx = origCanvas.getContext("2d");
-      const hCtx = heatCanvas.getContext("2d");
-      oCtx.fillStyle = "#16181D";
-      oCtx.fillRect(0, 0, origCanvas.width, origCanvas.height);
-
-      oCtx.strokeStyle = "#CBD5E1";
-      oCtx.lineWidth = 18;
-      oCtx.beginPath();
-      oCtx.moveTo(90, 210);
-      oCtx.lineTo(210, 50);
-      oCtx.stroke();
-
-      hCtx.fillStyle = "#111827";
-      hCtx.fillRect(0, 0, heatCanvas.width, heatCanvas.height);
-      const grad = hCtx.createRadialGradient(210, 130, 10, 210, 130, type === "ok" ? 60 : 120);
-      grad.addColorStop(0, type === "urgent" ? "rgba(220,38,38,0.85)" : type === "abnormal" ? "rgba(245,158,11,0.75)" : "rgba(16,185,129,0.55)");
-      grad.addColorStop(1, "rgba(0,0,0,0)");
-      hCtx.fillStyle = grad;
-      hCtx.fillRect(0, 0, heatCanvas.width, heatCanvas.height);
-
-      state.status = type;
-      state.score = type === "ok" ? 93 : type === "abnormal" ? 88 : 90;
-      document.getElementById("statusSelect").value = type;
-      render();
-    }
-
-    function getSelectedFindings() {
-      const d = i18n[state.lang];
-      const checks = [...document.querySelectorAll("#findingsChecks input[type=checkbox]:checked")];
-      const items = [];
-      for (const c of checks) {
-        if (c.value === "other") {
-          const custom = document.getElementById("otherFindingInput").value.trim();
-          items.push(custom ? `${d.findings.other}: ${custom}` : d.findings.other);
-        } else {
-          items.push(d.findings[c.value]);
-        }
-      }
-      return items;
-    }
-
-    function stopSpeech() {
-      if ("speechSynthesis" in window) {
-        window.speechSynthesis.cancel();
-      }
-      speakBtn.classList.remove("hidden");
-      stopSpeakBtn.classList.add("hidden");
-    }
-
-    function buildReportSpeechText() {
-      const d = i18n[state.lang];
-      const findings = getSelectedFindings().join(", ");
-      const note = document.getElementById("noteInput").value.trim();
-      const signStatus = state.signed ? d.signed : d.draft;
-      const routing = document.getElementById("routingBox").textContent.trim();
-
-      return [
-        `${d.appTitle}. ${signStatus}.`,
-        `${d[state.status]}.`,
-        findings ? `${findings}.` : "",
-        note ? `${note}.` : "",
-        state.mode === "patient" ? routing : ""
-      ].filter(Boolean).join(" ");
-    }
-
-    function render() {
-      const d = i18n[state.lang];
-      document.documentElement.lang = state.lang;
-      document.documentElement.dir = d.dir;
-
-      document.getElementById("t-appTitle").textContent = d.appTitle;
-      document.getElementById("t-orgName").textContent = d.orgName;
-      document.getElementById("printPdfBtn").textContent = d.print;
-      document.getElementById("exportPngBtn").textContent = d.png;
-      document.getElementById("modePhysicianBtn").textContent = d.physBtn;
-      document.getElementById("modePatientBtn").textContent = d.patBtn;
-      speakBtn.textContent = d.speak;
-      stopSpeakBtn.textContent = d.stopSpeak;
-      document.getElementById("t-otherLabel").textContent = d.otherLabel;
-      document.getElementById("otherFindingInput").placeholder = d.otherPlaceholder;
-
-      document.querySelectorAll("[data-f]").forEach(el => {
-        const key = el.getAttribute("data-f");
-        if (d.findings[key]) el.textContent = d.findings[key];
+      document.querySelectorAll("[data-i18n]").forEach((el) => {
+        const key = el.getAttribute("data-i18n");
+        if (dict[key]) el.textContent = dict[key];
       });
 
-      const otherChecked = document.getElementById("otherFindingCheckbox").checked;
-      document.getElementById("otherFindingWrap").classList.toggle("hidden", !otherChecked);
-
-      const statusBadge = document.getElementById("statusBadge");
-      statusBadge.className = "badge " + (state.status === "ok" ? "status-ok" : state.status === "abnormal" ? "status-ab" : "status-ur");
-      statusBadge.textContent = d[state.status];
-
-      document.getElementById("calibScore").textContent = `QC: ${state.score}%`;
-
-      const findings = getSelectedFindings();
-      document.getElementById("qcMetrics").innerHTML = `
-        <li>${findings.length ? findings.join("، ") : "—"}</li>
-        <li>${document.getElementById("noteInput").value.trim() || "—"}</li>
-      `;
-      document.getElementById("noteTextView").textContent = document.getElementById("noteInput").value.trim();
-
-      const signBadge = document.getElementById("signBadge");
-      signBadge.className = "badge " + (state.signed ? "signed" : "draft");
-      signBadge.textContent = state.signed ? d.signed : d.draft;
-      document.getElementById("signMeta").textContent = state.signed && state.doctor ? `${d.signed} — ${state.doctor}` : "";
-
-      const isPhys = state.mode === "physician";
-      document.getElementById("physicianSection").classList.toggle("hidden", !isPhys);
-      document.getElementById("patientSection").classList.toggle("hidden", isPhys);
-      document.getElementById("modePhysicianBtn").classList.toggle("active", isPhys);
-      document.getElementById("modePatientBtn").classList.toggle("active", !isPhys);
-
-      const reason = document.getElementById("requestReason").value;
-      const routeMsg = state.status === "ok"
-        ? "متابعة روتينية أو حفظ في الملف الشخصي."
-        : state.status === "abnormal"
-          ? "يُنصح بحجز موعد مراجعة مع الطبيب المختص."
-          : "أولوية مراجعة الطبيب فوراً.";
-      document.getElementById("routingBox").textContent = `${routeMsg} (${reason})`;
+      if (lastMetrics) renderReport(lastMetrics);
     }
 
-    speakBtn.addEventListener("click", () => {
-      const d = i18n[state.lang];
-      if (!("speechSynthesis" in window)) {
-        voiceStatus.textContent = d.voiceUnsupported;
-        return;
+    function setToast(msg) {
+      $("toast").textContent = msg || "";
+    }
+
+    function setMode(mode) {
+      currentMode = mode;
+      $("modeDoctor").classList.toggle("active", mode === "doctor");
+      $("modePatient").classList.toggle("active", mode === "patient");
+      if (lastMetrics) renderReport(lastMetrics);
+    }
+
+    function analyzeImage(img) {
+      const canvas = $("qcCanvas");
+      const ctx = canvas.getContext("2d", { willReadFrequently: true });
+      const maxDim = 512;
+      const scale = Math.min(1, maxDim / Math.max(img.naturalWidth || 1, img.naturalHeight || 1));
+      const w = Math.max(32, Math.round((img.naturalWidth || 256) * scale));
+      const h = Math.max(32, Math.round((img.naturalHeight || 256) * scale));
+      canvas.width = w;
+      canvas.height = h;
+      ctx.drawImage(img, 0, 0, w, h);
+
+      const data = ctx.getImageData(0, 0, w, h).data;
+      const len = w * h;
+      const gray = new Float32Array(len);
+      let sum = 0, sumSq = 0;
+
+      for (let i = 0, p = 0; i < len; i++, p += 4) {
+        const g = 0.299 * data[p] + 0.587 * data[p + 1] + 0.114 * data[p + 2];
+        gray[i] = g;
+        sum += g;
+      }
+      const mean = sum / len;
+      for (let i = 0; i < len; i++) {
+        const d = gray[i] - mean;
+        sumSq += d * d;
+      }
+      const contrast = Math.sqrt(sumSq / len);
+
+      let edgeSum = 0, edgeCount = 0;
+      for (let y = 1; y < h - 1; y++) {
+        for (let x = 1; x < w - 1; x++) {
+          const idx = y * w + x;
+          const lap = Math.abs(4 * gray[idx] - gray[idx - 1] - gray[idx + 1] - gray[idx - w] - gray[idx + w]);
+          edgeSum += lap;
+          edgeCount++;
+        }
+      }
+      const sharpness = edgeCount ? edgeSum / edgeCount : 0;
+
+      const brightnessPct = Math.round((mean / 255) * 100);
+      const contrastPct = Math.min(100, Math.round((contrast / 75) * 100));
+      const sharpnessPct = Math.min(100, Math.round((sharpness / 35) * 100));
+
+      let tier = "ok";
+      if (img.naturalWidth < 200 || img.naturalHeight < 200 || contrastPct < 18) {
+        tier = "urgent";
+      } else if (brightnessPct < 18 || brightnessPct > 86 || sharpnessPct < 20) {
+        tier = "warn";
       }
 
-      stopSpeech();
-      const utterance = new SpeechSynthesisUtterance(buildReportSpeechText());
-      const targetLang = speechLangMap[state.lang] || "ar-SA";
-      utterance.lang = targetLang;
-      utterance.rate = 0.95;
-
-      const voices = window.speechSynthesis.getVoices();
-      const matchVoice = voices.find(v => v.lang.toLowerCase().startsWith(state.lang));
-      if (matchVoice) utterance.voice = matchVoice;
-
-      utterance.onstart = () => {
-        speakBtn.classList.add("hidden");
-        stopSpeakBtn.classList.remove("hidden");
-        voiceStatus.textContent = d.voiceFallback;
+      return {
+        width: img.naturalWidth,
+        height: img.naturalHeight,
+        brightnessPct,
+        contrastPct,
+        sharpnessPct,
+        tier
       };
-      utterance.onend = stopSpeech;
-      utterance.onerror = stopSpeech;
+    }
 
-      window.speechSynthesis.speak(utterance);
-    });
+    function renderReport(m) {
+      const dict = I18N[currentLang];
+      $("mResVal").textContent = `${m.width} × ${m.height}`;
+      $("mBrightVal").textContent = `${m.brightnessPct}%`;
+      $("mContrastVal").textContent = `${m.contrastPct}%`;
+      $("mSharpVal").textContent = `${m.sharpnessPct}%`;
 
-    stopSpeakBtn.addEventListener("click", stopSpeech);
+      const banner = $("statusBanner");
+      banner.className = "status-banner " + (m.tier === "ok" ? "st-ok" : m.tier === "warn" ? "st-warn" : "st-urgent");
 
-    document.getElementById("langSelect").addEventListener("change", e => {
-      stopSpeech();
-      state.lang = e.target.value;
-      render();
-    });
-    document.getElementById("modePhysicianBtn").addEventListener("click", () => { stopSpeech(); state.mode = "physician"; render(); });
-    document.getElementById("modePatientBtn").addEventListener("click", () => { stopSpeech(); state.mode = "patient"; render(); });
-    document.getElementById("statusSelect").addEventListener("change", e => { state.status = e.target.value; render(); });
-    document.getElementById("signOffBtn").addEventListener("click", () => {
-      state.signed = true;
-      state.doctor = document.getElementById("doctorNameInput").value.trim() || "Physician";
-      render();
-    });
-    document.getElementById("unlockDraftBtn").addEventListener("click", () => { state.signed = false; render(); });
-    document.querySelectorAll("#findingsChecks input, #otherFindingInput, #noteInput, #requestReason").forEach(el => {
-      el.addEventListener("input", render);
-      el.addEventListener("change", render);
-    });
-    document.getElementById("simNormalBtn").addEventListener("click", () => drawSample("ok"));
-    document.getElementById("simAbnormalBtn").addEventListener("click", () => drawSample("abnormal"));
-    document.getElementById("simUrgentBtn").addEventListener("click", () => drawSample("urgent"));
-    document.getElementById("fileInput").addEventListener("change", e => {
-      const file = e.target.files?.[0];
+      const statusText = m.tier === "ok" ? dict.qPass : m.tier === "warn" ? dict.qWarn : dict.qUrgent;
+      banner.textContent = statusText;
+
+      const caseId = $("caseId").value.trim() || "RV-001";
+      const modality = $("modality").value.trim() || "X-Ray";
+      const advice = currentMode === "doctor" ? dict.rAdviceDoc : dict.rAdvicePat;
+
+      const lines = [
+        `${dict.rHeader}`,
+        `${dict.rCase}: ${caseId} | ${dict.rMod}: ${modality}`,
+        `${dict.rStatus}: ${statusText}`,
+        `${dict.mRes}: ${m.width}×${m.height} | ${dict.mBright}: ${m.brightnessPct}% | ${dict.mContrast}: ${m.contrastPct}% | ${dict.mSharp}: ${m.sharpnessPct}%`,
+        advice
+      ];
+      $("reportBox").textContent = lines.join("\n");
+    }
+
+    function loadFile(file) {
       if (!file) return;
+      const url = URL.createObjectURL(file);
       const img = new Image();
       img.onload = () => {
-        const ctx = origCanvas.getContext("2d");
-        ctx.clearRect(0, 0, origCanvas.width, origCanvas.height);
-        ctx.drawImage(img, 0, 0, origCanvas.width, origCanvas.height);
-        drawSample("abnormal");
+        loadedImg = img;
+        $("previewImg").src = url;
+        $("previewBox").style.display = "block";
+        setToast("");
+        lastMetrics = analyzeImage(img);
+        renderReport(lastMetrics);
       };
-      img.src = URL.createObjectURL(file);
-    });
-    document.getElementById("printPdfBtn").addEventListener("click", () => window.print());
-    document.getElementById("exportPngBtn").addEventListener("click", () => {
-      const link = document.createElement("a");
-      link.download = `RowadVision-${document.getElementById("sessionId").textContent}.png`;
-      link.href = origCanvas.toDataURL("image/png");
-      link.click();
-    });
+      img.src = url;
+    }
 
-    drawSample("ok");
+    function generateDemoScan() {
+      const c = document.createElement("canvas");
+      c.width = 512; c.height = 512;
+      const ctx = c.getContext("2d");
+      ctx.fillStyle = "#111";
+      ctx.fillRect(0, 0, 512, 512);
+      const grad = ctx.createRadialGradient(256, 256, 40, 256, 256, 220);
+      grad.addColorStop(0, "#E2E8F0");
+      grad.addColorStop(0.6, "#64748B");
+      grad.addColorStop(1, "#0F172A");
+      ctx.fillStyle = grad;
+      ctx.beginPath();
+      ctx.arc(256, 256, 210, 0, Math.PI * 2);
+      ctx.fill();
+      ctx.strokeStyle = "#F8FAFC";
+      ctx.lineWidth = 3;
+      for (let r = 60; r <= 180; r += 40) {
+        ctx.beginPath();
+        ctx.arc(256, 256, r, 0, Math.PI * 2);
+        ctx.stroke();
+      }
+      const img = new Image();
+      img.onload = () => {
+        loadedImg = img;
+        $("previewImg").src = c.toDataURL("image/png");
+        $("previewBox").style.display = "block";
+        lastMetrics = analyzeImage(img);
+        renderReport(lastMetrics);
+        setToast("");
+      };
+      img.src = c.toDataURL("image/png");
+    }
+
+    function speakReport() {
+      const dict = I18N[currentLang];
+      const text = $("reportBox").textContent.trim();
+      if (!text || !("speechSynthesis" in window)) {
+        setToast(dict.noVoice);
+        return;
+      }
+      window.speechSynthesis.cancel();
+      const utter = new SpeechSynthesisUtterance(text);
+      const voices = window.speechSynthesis.getVoices();
+      const prefix = dict.voice.split("-")[0].toLowerCase();
+      const match = voices.find((v) => v.lang.toLowerCase().startsWith(prefix));
+      if (!match) {
+        setToast(dict.noVoice);
+        return;
+      }
+      utter.voice = match;
+      utter.lang = match.lang;
+      setToast("");
+      window.speechSynthesis.speak(utter);
+    }
+
+    $("langSelect").addEventListener("change", (e) => applyLanguage(e.target.value));
+    $("modeDoctor").addEventListener("click", () => setMode("doctor"));
+    $("modePatient").addEventListener("click", () => setMode("patient"));
+    $("dropzone").addEventListener("click", () => $("fileInput").click());
+    $("dropzone").addEventListener("dragover", (e) => { e.preventDefault(); });
+    $("dropzone").addEventListener("drop", (e) => {
+      e.preventDefault();
+      if (e.dataTransfer.files[0]) loadFile(e.dataTransfer.files[0]);
+    });
+    $("fileInput").addEventListener("change", (e) => {
+      if (e.target.files[0]) loadFile(e.target.files[0]);
+    });
+    $("runBtn").addEventListener("click", () => {
+      if (!loadedImg) {
+        setToast(I18N[currentLang].needImage);
+        return;
+      }
+      lastMetrics = analyzeImage(loadedImg);
+      renderReport(lastMetrics);
+    });
+    $("demoBtn").addEventListener("click", generateDemoScan);
+    $("clearBtn").addEventListener("click", () => {
+      loadedImg = null;
+      lastMetrics = null;
+      $("fileInput").value = "";
+      $("previewBox").style.display = "none";
+      $("mResVal").textContent = $("mBrightVal").textContent = $("mContrastVal").textContent = $("mSharpVal").textContent = "—";
+      $("statusBanner").className = "status-banner st-idle";
+      setToast("");
+      applyLanguage(currentLang);
+    });
+    $("speakBtn").addEventListener("click", speakReport);
+    $("stopSpeakBtn").addEventListener("click", () => {
+      if ("speechSynthesis" in window) window.speechSynthesis.cancel();
+    });
+    $("copyBtn").addEventListener("click", async () => {
+      try {
+        await navigator.clipboard.writeText($("reportBox").textContent);
+        setToast(I18N[currentLang].copied);
+      } catch {
+        setToast("");
+      }
+    });
+    $("printBtn").addEventListener("click", () => window.print());
+
+    if ("speechSynthesis" in window) {
+      window.speechSynthesis.onvoiceschanged = () => {};
+    }
+    applyLanguage("ar");
   </script>
 </body>
 </html>
