@@ -122,6 +122,7 @@
     .item img { width: 72px; height: 72px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
     .toast { margin-top: 10px; font-weight: 700; color: var(--crimson-dark); min-height: 22px; }
     .muted-note { font-size: 12px; color: var(--muted); margin-top: 6px; }
+    .link-btn { background: none; border: none; color: var(--crimson-dark); font-weight: 700; cursor: pointer; text-decoration: underline; padding: 0; }
     @media print {
       header, .nav, .no-print, #splash, #loginOverlay { display: none !important; }
       .view { display: block !important; }
@@ -138,26 +139,53 @@
     <div class="splash-cta" data-i18n="tapEnter">اضغط على الشاشة للدخول</div>
   </section>
 
-  <!-- نافذة تسجيل دخول الطاقم -->
+  <!-- نافذة تسجيل الدخول / تسجيل موظف جديد للتجربة -->
   <section id="loginOverlay">
     <div class="card" style="max-width:430px;width:100%;margin:0;">
-      <h2 style="text-align:center;">تسجيل دخول الطاقم — RowadVision</h2>
-      <p class="muted-note" style="text-align:center;">
-        أدخلي البريد الإلكتروني والكود الخاص بكِ، أو ادخلي كمراجع بدون حساب.
-      </p>
-      <div style="margin-top:10px;">
-        <label>البريد الإلكتروني</label>
-        <input id="loginEmail" type="email" placeholder="Adhari133@gmail.com" />
+      <div id="loginBox">
+        <h2 style="text-align:center;">تسجيل دخول الطاقم — RowadVision</h2>
+        <div style="margin-top:10px;">
+          <label>البريد الإلكتروني</label>
+          <input id="loginEmail" type="email" autocomplete="off" placeholder="name@example.com" />
+        </div>
+        <div style="margin-top:10px;">
+          <label>الكود الخاص (Access Code)</label>
+          <input id="loginCode" type="password" autocomplete="off" placeholder="أدخل الكود الخاص بك" />
+        </div>
+        <div class="actions" style="flex-direction:column;">
+          <button class="btn btn-primary" id="doLoginBtn" style="width:100%;">دخول الطاقم</button>
+          <button class="btn" id="enterAsPatientBtn" style="width:100%;">دخول المراجع (بدون حساب)</button>
+        </div>
+        <div style="text-align:center;margin-top:10px;">
+          <button class="link-btn" id="showRegisterBtn">موظف جديد؟ إنشاء حساب وتوليد كود تجريبي</button>
+        </div>
+        <div class="toast" id="loginToast" style="text-align:center;"></div>
       </div>
-      <div style="margin-top:10px;">
-        <label>الكود الخاص (Access Code)</label>
-        <input id="loginCode" type="text" placeholder="RV-0001" />
+
+      <div id="registerBox" style="display:none;">
+        <h2 style="text-align:center;">تسجيل موظف جديد (للتجربة)</h2>
+        <div style="margin-top:8px;">
+          <label>الاسم الكامل</label>
+          <input id="regName" placeholder="الاسم" />
+        </div>
+        <div style="margin-top:8px;">
+          <label>البريد الإلكتروني</label>
+          <input id="regEmail" type="email" placeholder="name@example.com" />
+        </div>
+        <div style="margin-top:8px;">
+          <label>الدور</label>
+          <select id="regRole">
+            <option value="specialist">أخصائي أشعة</option>
+            <option value="technician">فني أشعة</option>
+            <option value="doctor">طبيب</option>
+          </select>
+        </div>
+        <div class="actions" style="flex-direction:column;">
+          <button class="btn btn-primary" id="doRegisterBtn" style="width:100%;">توليد كود الدخول</button>
+          <button class="btn" id="backToLoginBtn" style="width:100%;">العودة لتسجيل الدخول</button>
+        </div>
+        <div class="toast" id="regToast" style="text-align:center;"></div>
       </div>
-      <div class="actions" style="flex-direction:column;">
-        <button class="btn btn-primary" id="doLoginBtn" style="width:100%;">دخول الطاقم</button>
-        <button class="btn" id="enterAsPatientBtn" style="width:100%;">دخول المراجع (بدون حساب)</button>
-      </div>
-      <div class="toast" id="loginToast" style="text-align:center;"></div>
     </div>
   </section>
 
@@ -368,11 +396,10 @@
     <!-- 5. الإدارة / المهندس -->
     <section id="view-admin" class="view">
       <div class="card">
-        <h2>لوحة المهندس / مالك النظام — Adhari133@gmail.com</h2>
+        <h2>لوحة المهندس / مالك النظام</h2>
         <div class="fields">
           <div><label>الاسم</label><input id="ownerName" value="عذاري" /></div>
           <div><label>المسمى</label><input id="ownerTitle" value="مصمم ومهندس نظام RowadVision" /></div>
-          <div><label>البريد الإلكتروني</label><input id="ownerEmail" value="Adhari133@gmail.com" readonly /></div>
           <div><label>الرقم التعريفي</label><input id="ownerCode" value="ADM-001" readonly /></div>
         </div>
         <div style="margin-top:10px;">
@@ -388,10 +415,10 @@
       </div>
 
       <div class="card">
-        <h2>إضافة حساب جديد للطاقم (أخصائي / فني أشعة / طبيب)</h2>
+        <h2>إضافة حساب جديد للطاقم</h2>
         <div class="fields">
           <div><label>الاسم</label><input id="newStaffName" placeholder="الاسم الكامل" /></div>
-          <div><label>البريد الإلكتروني</label><input id="newStaffEmail" placeholder="name@rowad.med" /></div>
+          <div><label>البريد الإلكتروني</label><input id="newStaffEmail" placeholder="name@example.com" /></div>
           <div>
             <label>الدور</label>
             <select id="newStaffRole">
@@ -403,7 +430,7 @@
           <div><label>الرقم التعريفي (اختياري)</label><input id="newStaffId" placeholder="DR-305" /></div>
         </div>
         <div class="actions">
-          <button class="btn btn-primary" id="addStaffBtn">إضافة حساب وتوليد كود دخول</button>
+          <button class="btn btn-primary" id="addStaffBtn">إضافة حساب وتوليد كود</button>
         </div>
         <div id="adminStaffList" class="list" style="margin-top:14px;"></div>
       </div>
@@ -558,10 +585,6 @@
           { id: "TC-401", name: "ف. عمر الشمري", email: "omar@rowad.med", role: "technician", code: "RV-4011" }
         ];
       }
-      const hasOwner = staff.some((s) => s.email.toLowerCase() === "adhari133@gmail.com");
-      if (!hasOwner) {
-        staff.unshift({ id: "ADM-001", name: "عذاري", email: "Adhari133@gmail.com", role: "admin", code: "RV-0001" });
-      }
       staff = staff.map((s) => ({ ...s, code: s.code || generateAccessCode() }));
       localStorage.setItem(STAFF_KEY, JSON.stringify(staff));
     }
@@ -575,33 +598,26 @@
     }
 
     function renderAdminStaff() {
-      const staff = JSON.parse(localStorage.getItem(STAFF_KEY) || "[]");
-      $("adminStaffList").innerHTML = staff.map((s, i) => {
-        const subject = encodeURIComponent("بيانات دخولك إلى نظام RowadVision");
-        const body = encodeURIComponent(
-          `مرحباً ${s.name},\n\nتمت إضافتك إلى نظام RowadVision (مجمع علاج الرواد الطبي).\n` +
-          `الدور: ${s.role}\nالرقم التعريفي: ${s.id}\nالبريد الإلكتروني: ${s.email}\nالكود الخاص للدخول: ${s.code}\n\n` +
-          `رابط النظام: ${window.location.href}`
-        );
-        return `
-          <div class="item">
-            <div>
-              <strong>${s.name}</strong> — <span class="pill p-ok">${s.id}</span>
-              <span class="pill p-warn">كود: ${s.code}</span><br/>
-              <span class="muted-note">${s.role} • ${s.email}</span>
-            </div>
-            <div style="display:flex;gap:6px;flex-wrap:wrap;">
-              <a class="btn btn-primary" href="mailto:${s.email}?subject=${subject}&body=${body}">إرسال بالإيميل</a>
-              ${s.role !== "admin" ? `<button class="btn" onclick="deleteStaff(${i})">حذف</button>` : ""}
-            </div>
+      const session = JSON.parse(localStorage.getItem(SESSION_KEY) || "null");
+      if (!session || session.role !== "admin") {
+        $("adminStaffList").innerHTML = "";
+        return;
+      }
+      const staff = JSON.parse(localStorage.getItem(STAFF_KEY) || "[]").filter((s) => s.role !== "admin");
+      $("adminStaffList").innerHTML = staff.map((s) => `
+        <div class="item">
+          <div>
+            <strong>${s.name}</strong> — <span class="pill p-ok">${s.id}</span>
+            <span class="pill p-warn">كود: ${s.code}</span><br/>
+            <span class="muted-note">${s.role} • ${s.email}</span>
           </div>
-        `;
-      }).join("");
+          <button class="btn" onclick="deleteStaffByEmail('${s.email}')">حذف</button>
+        </div>
+      `).join("") || `<div class="muted-note">لا يوجد موظفون مضافون بعد.</div>`;
     }
 
-    window.deleteStaff = function(index) {
-      const staff = JSON.parse(localStorage.getItem(STAFF_KEY) || "[]");
-      staff.splice(index, 1);
+    window.deleteStaffByEmail = function(email) {
+      const staff = JSON.parse(localStorage.getItem(STAFF_KEY) || "[]").filter((s) => s.email.toLowerCase() !== email.toLowerCase() || s.role === "admin");
       localStorage.setItem(STAFF_KEY, JSON.stringify(staff));
       renderStaffSelectors();
       renderAdminStaff();
@@ -833,6 +849,37 @@
       refreshSpecPreview();
     }
 
+    $("showRegisterBtn").addEventListener("click", () => {
+      $("loginBox").style.display = "none";
+      $("registerBox").style.display = "block";
+      $("regToast").textContent = "";
+    });
+    $("backToLoginBtn").addEventListener("click", () => {
+      $("registerBox").style.display = "none";
+      $("loginBox").style.display = "block";
+      $("loginToast").textContent = "";
+    });
+
+    $("doRegisterBtn").addEventListener("click", () => {
+      const name = $("regName").value.trim();
+      const email = $("regEmail").value.trim().toLowerCase();
+      const role = $("regRole").value;
+      if (!name || !email) {
+        $("regToast").textContent = "أدخل الاسم والبريد الإلكتروني.";
+        return;
+      }
+      const staff = JSON.parse(localStorage.getItem(STAFF_KEY) || "[]");
+      let user = staff.find((s) => s.email.toLowerCase() === email);
+      if (!user) {
+        const prefix = role === "doctor" ? "DR" : role === "technician" ? "TC" : "SP";
+        user = { id: `${prefix}-${Math.floor(100 + Math.random() * 900)}`, name, email, role, code: generateAccessCode() };
+        staff.unshift(user);
+        localStorage.setItem(STAFF_KEY, JSON.stringify(staff));
+        renderStaffSelectors();
+      }
+      $("regToast").textContent = `تم إنشاء الحساب التجريبي. الكود: ${user.code}`;
+    });
+
     document.querySelectorAll(".tab").forEach((b) => b.addEventListener("click", () => switchTab(b.dataset.tab)));
     $("langSelect").addEventListener("change", (e) => applyLang(e.target.value));
     $("dropzone").addEventListener("click", () => $("fileInput").click());
@@ -922,14 +969,13 @@
       renderStaffSelectors();
       renderAdminStaff();
       $("newStaffName").value = $("newStaffEmail").value = $("newStaffId").value = "";
-      $("adminToast").textContent = `تمت إضافة ${name} وتوليد الكود: ${code}`;
+      $("adminToast").textContent = `تمت إضافة ${name}. الكود: ${code}`;
     });
 
     $("saveOwnerBtn").addEventListener("click", () => {
       localStorage.setItem(OWNER_KEY, JSON.stringify({
         name: $("ownerName").value.trim(),
         title: $("ownerTitle").value.trim(),
-        email: "Adhari133@gmail.com",
         notes: $("ownerNotes").value
       }));
       $("adminToast").textContent = "تم حفظ بيانات المهندس/المالك.";
@@ -979,6 +1025,8 @@
       localStorage.removeItem(SESSION_KEY);
       $("loginEmail").value = "";
       $("loginCode").value = "";
+      $("loginBox").style.display = "block";
+      $("registerBox").style.display = "none";
       $("loginOverlay").classList.add("open");
     });
 
@@ -998,7 +1046,6 @@
     if ("speechSynthesis" in window) window.speechSynthesis.onvoiceschanged = () => {};
     ensureDefaultStaff();
     renderStaffSelectors();
-    renderAdminStaff();
     loadOwnerProfile();
     $("serialInput").value = nextSerial();
     applyLang("ar");
