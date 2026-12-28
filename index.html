@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RowadVision — إرسال كود الدخول</title>
+  <title>RowadVision — البوابة والنظام</title>
   <style>
     :root {
       --bg: #f8fafc;
@@ -30,7 +30,7 @@
 
     .card {
       width: 100%;
-      max-width: 480px;
+      max-width: 720px;
       background: var(--card);
       border: 1px solid var(--border);
       border-radius: 16px;
@@ -83,7 +83,6 @@
     }
 
     .btn-secondary {
-      margin-top: 10px;
       background: #0f172a;
     }
 
@@ -128,20 +127,6 @@
       display: block;
     }
 
-    .dashboard-box {
-      display: none;
-      margin-top: 16px;
-      padding: 16px;
-      border-radius: 12px;
-      background: #fef2f2;
-      border: 1.5px solid var(--red-border);
-      color: var(--red-text);
-    }
-
-    .dashboard-box.show {
-      display: block;
-    }
-
     .welcome-note {
       margin-top: 18px;
       padding: 12px;
@@ -151,6 +136,91 @@
       color: var(--red-text);
       font-size: 0.9rem;
       font-weight: 600;
+    }
+
+    .app-shell {
+      display: none;
+      margin-top: 16px;
+    }
+
+    .app-shell.show {
+      display: block;
+    }
+
+    .top-bar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .badge-role {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: #fef2f2;
+      color: var(--red-text);
+      font-weight: 700;
+      font-size: 0.85rem;
+    }
+
+    .tabs {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 12px;
+    }
+
+    .tab-btn {
+      padding: 8px 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      background: #fff;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .tab-btn.active {
+      background: var(--primary);
+      color: #fff;
+      border-color: var(--primary);
+    }
+
+    .panel {
+      display: none;
+      padding: 16px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      background: #fff;
+    }
+
+    .panel.show {
+      display: block;
+    }
+
+    .panel h3 {
+      margin: 0 0 10px;
+      font-size: 1.05rem;
+    }
+
+    .list-item {
+      padding: 10px 12px;
+      border: 1px solid #e2e8f0;
+      border-radius: 10px;
+      margin-bottom: 8px;
+      background: #f8fafc;
+      font-size: 0.92rem;
+    }
+
+    .controls-box {
+      margin-top: 12px;
+      padding-top: 12px;
+      border-top: 1px dashed var(--border);
     }
   </style>
 </head>
@@ -171,7 +241,7 @@
       </div>
 
       <div class="field">
-        <label for="staffRole">الدور الوظيفي</label>
+        <label for="staffRole">الدور المطلوب (يُعتمد حسب البريد المربوط)</label>
         <select id="staffRole">
           <option value="Specialist">Specialist</option>
           <option value="Physician">Physician</option>
@@ -185,7 +255,6 @@
 
     <div id="codeAlertBox" class="alert-red" role="alert" aria-live="polite"></div>
 
-    <!-- خانة إدخال الكود للتحقق والدخول -->
     <div id="verifyBox" class="verify-box">
       <div class="field">
         <label for="codeInput">أدخلي كود الدخول المرسل</label>
@@ -194,11 +263,51 @@
       <button id="verifyCodeBtn" class="btn" type="button">تأكيد الكود والدخول</button>
     </div>
 
-    <!-- شاشة الدخول بعد نجاح التحقق -->
-    <div id="dashboardBox" class="dashboard-box">
-      <div id="dashboardText" style="font-weight: 700; margin-bottom: 10px;"></div>
-      <button id="logoutBtn" class="btn btn-secondary" type="button">تسجيل الخروج</button>
-    </div>
+    <section id="appShell" class="app-shell" aria-live="polite">
+      <div class="top-bar">
+        <div>
+          <div id="sessionMeta" style="font-weight:800;"></div>
+          <span id="sessionRoleBadge" class="badge-role"></span>
+        </div>
+        <button id="logoutBtn" class="btn btn-secondary" style="width:auto; padding:8px 14px;" type="button">تسجيل الخروج</button>
+      </div>
+
+      <div id="tabsBar" class="tabs"></div>
+
+      <div id="panel-doctors" class="panel">
+        <h3>الأطباء</h3>
+        <div id="doctorsList"></div>
+        <div id="adminDoctorControls" class="controls-box" hidden>
+          <input id="newDoctorName" type="text" placeholder="اسم طبيب جديد (مثال: د. خالد)" style="margin-bottom:8px;" />
+          <button id="addDoctorBtn" class="btn" type="button">إضافة طبيب</button>
+        </div>
+      </div>
+
+      <div id="panel-scans" class="panel">
+        <h3>صور الأشعة</h3>
+        <div id="scansList"></div>
+        <div id="scanUploadControls" class="controls-box" hidden>
+          <input id="scanTitle" type="text" placeholder="عنوان الأشعة (مثال: أشعة صدر - مراجع 102)" style="margin-bottom:8px;" />
+          <button id="addScanBtn" class="btn" type="button">إضافة سجل أشعة</button>
+        </div>
+      </div>
+
+      <div id="panel-patients" class="panel">
+        <h3>المراجعين</h3>
+        <div id="patientsList"></div>
+        <div id="adminPatientControls" class="controls-box" hidden>
+          <input id="newPatientName" type="text" placeholder="اسم مراجع جديد" style="margin-bottom:8px;" />
+          <button id="addPatientBtn" class="btn" type="button">إضافة مراجع</button>
+        </div>
+      </div>
+
+      <div id="panel-settings" class="panel">
+        <h3>إعدادات النظام والتحكم (المالك فقط)</h3>
+        <p style="margin:0 0 10px; color:var(--muted);">البريد المالك المعتمد: <strong>adhari133@gmail.com</strong></p>
+        <div class="list-item"><strong>Owner / Admin:</strong> تحكم كامل في الأطباء، صور الأشعة، المراجعين، والإعدادات.</div>
+        <div class="list-item"><strong>غير المالك:</strong> يُمنع من صلاحية Admin ويُصنّف تلقائياً كـ Specialist (عرض فقط).</div>
+      </div>
+    </section>
 
     <div id="welcomeNote" class="welcome-note">
       أهلاً بك في بوابة RowadVision، يسعدنا انضمامك إلينا.
@@ -213,7 +322,50 @@
       publicKey: "Xv8iY-AKXbW0XdxRK"
     };
 
+    // البريد المالك الوحيد الذي يملك صلاحية Admin (Engineer)
+    const OWNER_EMAIL = "adhari133@gmail.com";
+
+    // قائمة اختيارية لأدوار غير المالك (لو أردتِ ربط بريد معين بدور محدد)
+    const ROLE_BY_EMAIL = {
+      [OWNER_EMAIL]: "Admin (Engineer)"
+    };
+
     const STORAGE_KEY = "rowadvision_staff_directory_v1";
+    const DATA_KEY = "rowadvision_portal_data_v1";
+
+    const ROLE_PERMISSIONS = {
+      "Admin (Engineer)": {
+        tabs: ["doctors", "scans", "patients", "settings"],
+        canAddDoctor: true,
+        canAddScan: true,
+        canAddPatient: true
+      },
+      "Physician": {
+        tabs: ["doctors", "scans", "patients"],
+        canAddDoctor: false,
+        canAddScan: true,
+        canAddPatient: false
+      },
+      "Specialist": {
+        tabs: ["doctors", "scans", "patients"],
+        canAddDoctor: false,
+        canAddScan: false,
+        canAddPatient: false
+      },
+      "Patient": {
+        tabs: ["scans", "patients"],
+        canAddDoctor: false,
+        canAddScan: false,
+        canAddPatient: false
+      }
+    };
+
+    const TAB_LABELS = {
+      doctors: "الأطباء",
+      scans: "صور الأشعة",
+      patients: "المراجعين",
+      settings: "الإعدادات"
+    };
 
     const stepSend = document.getElementById("stepSend");
     const emailInput = document.getElementById("staffEmail");
@@ -224,12 +376,61 @@
     const verifyBox = document.getElementById("verifyBox");
     const codeInput = document.getElementById("codeInput");
     const verifyCodeBtn = document.getElementById("verifyCodeBtn");
-    const dashboardBox = document.getElementById("dashboardBox");
-    const dashboardText = document.getElementById("dashboardText");
+    const appShell = document.getElementById("appShell");
     const logoutBtn = document.getElementById("logoutBtn");
     const welcomeNote = document.getElementById("welcomeNote");
 
     let pendingSession = null;
+
+    function resolveAuthorizedRole(email, requestedRole) {
+      const normalized = (email || "").trim().toLowerCase();
+      if (normalized === OWNER_EMAIL) {
+        return "Admin (Engineer)";
+      }
+      if (ROLE_BY_EMAIL[normalized]) {
+        return ROLE_BY_EMAIL[normalized];
+      }
+      // منع أي بريد غير المالك من أخذ Admin حتى لو اختاره من القائمة
+      if (requestedRole === "Admin (Engineer)") {
+        return "Specialist";
+      }
+      return requestedRole || "Specialist";
+    }
+
+    function getPortalData() {
+      const fallback = {
+        doctors: ["د. أحمد منصور — أشعة تشخيصية", "د. ليلى الحربي — باطنية"],
+        scans: ["أشعة مقطعية (CT) — مراجع #101", "أشعة سينية (X-Ray) — مراجع #102"],
+        patients: ["مراجع #101 — متابعة دورية", "مراجع #102 — بانتظار التقرير"]
+      };
+      try {
+        const saved = JSON.parse(localStorage.getItem(DATA_KEY) || "null");
+        return saved || fallback;
+      } catch {
+        return fallback;
+      }
+    }
+
+    function savePortalData(data) {
+      localStorage.setItem(DATA_KEY, JSON.stringify(data));
+    }
+
+    function renderLists(perms) {
+      const data = getPortalData();
+
+      document.getElementById("doctorsList").innerHTML =
+        data.doctors.map(d => `<div class="list-item">${d}</div>`).join("");
+
+      document.getElementById("scansList").innerHTML =
+        data.scans.map(s => `<div class="list-item">${s}</div>`).join("");
+
+      document.getElementById("patientsList").innerHTML =
+        data.patients.map(p => `<div class="list-item">${p}</div>`).join("");
+
+      document.getElementById("adminDoctorControls").hidden = !perms.canAddDoctor;
+      document.getElementById("scanUploadControls").hidden = !perms.canAddScan;
+      document.getElementById("adminPatientControls").hidden = !perms.canAddPatient;
+    }
 
     function showRedBox(message) {
       codeAlertBox.textContent = message;
@@ -283,30 +484,34 @@
       if (!email.includes("@")) return;
 
       const resolvedName = resolvePersonName(email);
+      const effectiveRole = resolveAuthorizedRole(email, roleSelect.value);
       if (!nameInput.dataset.manualEdit) {
         nameInput.value = resolvedName;
       }
-      updateWelcomeNote(resolvedName, roleSelect.value);
-      showRedBox(`مرحباً ${resolvedName} — جاهز لإرسال كود الدخول إلى ${email}`);
+      updateWelcomeNote(resolvedName, effectiveRole);
+      showRedBox(`مرحباً ${resolvedName} — الصلاحية المعتمدة: ${effectiveRole}`);
     });
 
     nameInput.addEventListener("input", () => {
       nameInput.dataset.manualEdit = nameInput.value.trim() ? "1" : "";
       const currentName = nameInput.value.trim() || "المستخدم";
-      updateWelcomeNote(currentName, roleSelect.value);
+      const effectiveRole = resolveAuthorizedRole(emailInput.value.trim(), roleSelect.value);
+      updateWelcomeNote(currentName, effectiveRole);
     });
 
     roleSelect.addEventListener("change", () => {
       const currentName = nameInput.value.trim() || "المستخدم";
-      updateWelcomeNote(currentName, roleSelect.value);
+      const effectiveRole = resolveAuthorizedRole(emailInput.value.trim(), roleSelect.value);
+      updateWelcomeNote(currentName, effectiveRole);
     });
 
     function generateAccessCode() {
       return String(Math.floor(100000 + Math.random() * 900000));
     }
 
-    function generateStaffId(role) {
-      const prefix = role.startsWith("Admin") ? "ADM" : role.slice(0, 3).toUpperCase();
+    function generateStaffId(role, isOwner) {
+      if (isOwner) return "OWN-0001";
+      const prefix = role.slice(0, 3).toUpperCase();
       return `${prefix}-${Math.floor(1000 + Math.random() * 9000)}`;
     }
 
@@ -346,13 +551,15 @@
         return;
       }
 
+      const isOwner = toEmail === OWNER_EMAIL;
       const staffName = resolvePersonName(toEmail);
-      const role = roleSelect.value;
-      const staffId = generateStaffId(role);
+      const role = resolveAuthorizedRole(toEmail, roleSelect.value);
+      const staffId = generateStaffId(role, isOwner);
       const code = generateAccessCode();
 
       pendingSession = {
         toEmail,
+        isOwner,
         staffName,
         role,
         staffId,
@@ -379,13 +586,49 @@
       codeInput.focus();
 
       if (result.sent) {
-        showRedBox(`تم إرسال الكود إلى ${staffName} على البريد ${toEmail}. أدخلي الكود أدناه للدخول.`);
+        const note = !isOwner && roleSelect.value === "Admin (Engineer)"
+          ? " (ملاحظة: صلاحية Admin محصورة بالمالك فقط، وتم اعتماد Specialist)."
+          : "";
+        showRedBox(`تم إرسال الكود إلى ${staffName} على البريد ${toEmail}.${note}`);
       } else {
         showRedBox(`تعذر إرسال البريد لـ ${staffName} (${result.reason}). كود التجربة المؤقت: ${code}`);
       }
 
       sendCodeBtn.disabled = false;
     });
+
+    function activateTab(key) {
+      document.querySelectorAll(".panel").forEach(p => p.classList.remove("show"));
+      const target = document.getElementById(`panel-${key}`);
+      if (target) target.classList.add("show");
+
+      document.querySelectorAll(".tab-btn").forEach(b => {
+        b.classList.toggle("active", b.textContent === TAB_LABELS[key]);
+      });
+    }
+
+    function renderWorkspace(session) {
+      const perms = ROLE_PERMISSIONS[session.role] || ROLE_PERMISSIONS["Specialist"];
+      document.getElementById("sessionMeta").textContent = `${session.staffName} (${session.staffId})`;
+      document.getElementById("sessionRoleBadge").textContent =
+        session.isOwner ? `${session.role} — Owner` : session.role;
+
+      const tabsBar = document.getElementById("tabsBar");
+      tabsBar.innerHTML = "";
+
+      perms.tabs.forEach((tabKey, idx) => {
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.className = "tab-btn" + (idx === 0 ? " active" : "");
+        btn.textContent = TAB_LABELS[tabKey];
+        btn.addEventListener("click", () => activateTab(tabKey));
+        tabsBar.appendChild(btn);
+      });
+
+      renderLists(perms);
+      if (perms.tabs.length) activateTab(perms.tabs[0]);
+      appShell.classList.add("show");
+    }
 
     verifyCodeBtn.addEventListener("click", () => {
       const entered = codeInput.value.trim();
@@ -405,14 +648,48 @@
       stepSend.style.display = "none";
       verifyBox.classList.remove("show");
       showRedBox(`تم التحقق بنجاح، أهلاً بك يا ${pendingSession.staffName}.`);
-      dashboardText.textContent =
-        `تم الدخول إلى RowadVision — الاسم: ${pendingSession.staffName} | الدور: ${pendingSession.role} | الرقم: ${pendingSession.staffId}`;
-      dashboardBox.classList.add("show");
+      renderWorkspace(pendingSession);
+    });
+
+    document.getElementById("addDoctorBtn").addEventListener("click", () => {
+      if (!pendingSession?.isOwner) return;
+      const input = document.getElementById("newDoctorName");
+      const val = input.value.trim();
+      if (!val) return;
+      const data = getPortalData();
+      data.doctors.unshift(val);
+      savePortalData(data);
+      input.value = "";
+      renderLists(ROLE_PERMISSIONS[pendingSession.role]);
+    });
+
+    document.getElementById("addScanBtn").addEventListener("click", () => {
+      if (!pendingSession || !ROLE_PERMISSIONS[pendingSession.role]?.canAddScan) return;
+      const input = document.getElementById("scanTitle");
+      const val = input.value.trim();
+      if (!val) return;
+      const data = getPortalData();
+      data.scans.unshift(val);
+      savePortalData(data);
+      input.value = "";
+      renderLists(ROLE_PERMISSIONS[pendingSession.role]);
+    });
+
+    document.getElementById("addPatientBtn").addEventListener("click", () => {
+      if (!pendingSession?.isOwner) return;
+      const input = document.getElementById("newPatientName");
+      const val = input.value.trim();
+      if (!val) return;
+      const data = getPortalData();
+      data.patients.unshift(val);
+      savePortalData(data);
+      input.value = "";
+      renderLists(ROLE_PERMISSIONS[pendingSession.role]);
     });
 
     logoutBtn.addEventListener("click", () => {
       pendingSession = null;
-      dashboardBox.classList.remove("show");
+      appShell.classList.remove("show");
       stepSend.style.display = "block";
       codeInput.value = "";
       codeAlertBox.classList.remove("show");
