@@ -82,6 +82,11 @@
       cursor: pointer;
     }
 
+    .btn-secondary {
+      margin-top: 10px;
+      background: #0f172a;
+    }
+
     .btn:disabled {
       opacity: 0.65;
       cursor: not-allowed;
@@ -112,6 +117,31 @@
       100% { transform: scale(1); }
     }
 
+    .verify-box {
+      display: none;
+      margin-top: 16px;
+      padding-top: 16px;
+      border-top: 1px dashed var(--border);
+    }
+
+    .verify-box.show {
+      display: block;
+    }
+
+    .dashboard-box {
+      display: none;
+      margin-top: 16px;
+      padding: 16px;
+      border-radius: 12px;
+      background: #fef2f2;
+      border: 1.5px solid var(--red-border);
+      color: var(--red-text);
+    }
+
+    .dashboard-box.show {
+      display: block;
+    }
+
     .welcome-note {
       margin-top: 18px;
       padding: 12px;
@@ -129,29 +159,46 @@
     <h1>بوابة RowadVision</h1>
     <p class="sub">إرسال كود الدخول تلقائياً إلى البريد الوظيفي</p>
 
-    <div class="field">
-      <label for="staffEmail">البريد الإلكتروني</label>
-      <input id="staffEmail" type="email" placeholder="name@example.com" autocomplete="email" />
-    </div>
+    <div id="stepSend">
+      <div class="field">
+        <label for="staffEmail">البريد الإلكتروني</label>
+        <input id="staffEmail" type="email" placeholder="name@example.com" autocomplete="email" />
+      </div>
 
-    <div class="field">
-      <label for="staffName">الاسم</label>
-      <input id="staffName" type="text" placeholder="مثال: د. سارة" />
-    </div>
+      <div class="field">
+        <label for="staffName">الاسم</label>
+        <input id="staffName" type="text" placeholder="مثال: د. سارة" />
+      </div>
 
-    <div class="field">
-      <label for="staffRole">الدور الوظيفي</label>
-      <select id="staffRole">
-        <option value="Specialist">Specialist</option>
-        <option value="Physician">Physician</option>
-        <option value="Patient">Patient</option>
-        <option value="Admin (Engineer)">Admin (Engineer)</option>
-      </select>
-    </div>
+      <div class="field">
+        <label for="staffRole">الدور الوظيفي</label>
+        <select id="staffRole">
+          <option value="Specialist">Specialist</option>
+          <option value="Physician">Physician</option>
+          <option value="Patient">Patient</option>
+          <option value="Admin (Engineer)">Admin (Engineer)</option>
+        </select>
+      </div>
 
-    <button id="sendCodeBtn" class="btn" type="button">إرسال كود الدخول</button>
+      <button id="sendCodeBtn" class="btn" type="button">إرسال كود الدخول</button>
+    </div>
 
     <div id="codeAlertBox" class="alert-red" role="alert" aria-live="polite"></div>
+
+    <!-- خانة إدخال الكود للتحقق والدخول -->
+    <div id="verifyBox" class="verify-box">
+      <div class="field">
+        <label for="codeInput">أدخلي كود الدخول المرسل</label>
+        <input id="codeInput" type="text" inputmode="numeric" maxlength="6" placeholder="مثال: 482910" />
+      </div>
+      <button id="verifyCodeBtn" class="btn" type="button">تأكيد الكود والدخول</button>
+    </div>
+
+    <!-- شاشة الدخول بعد نجاح التحقق -->
+    <div id="dashboardBox" class="dashboard-box">
+      <div id="dashboardText" style="font-weight: 700; margin-bottom: 10px;"></div>
+      <button id="logoutBtn" class="btn btn-secondary" type="button">تسجيل الخروج</button>
+    </div>
 
     <div id="welcomeNote" class="welcome-note">
       أهلاً بك في بوابة RowadVision، يسعدنا انضمامك إلينا.
@@ -168,12 +215,21 @@
 
     const STORAGE_KEY = "rowadvision_staff_directory_v1";
 
+    const stepSend = document.getElementById("stepSend");
     const emailInput = document.getElementById("staffEmail");
     const nameInput = document.getElementById("staffName");
     const roleSelect = document.getElementById("staffRole");
     const sendCodeBtn = document.getElementById("sendCodeBtn");
     const codeAlertBox = document.getElementById("codeAlertBox");
+    const verifyBox = document.getElementById("verifyBox");
+    const codeInput = document.getElementById("codeInput");
+    const verifyCodeBtn = document.getElementById("verifyCodeBtn");
+    const dashboardBox = document.getElementById("dashboardBox");
+    const dashboardText = document.getElementById("dashboardText");
+    const logoutBtn = document.getElementById("logoutBtn");
     const welcomeNote = document.getElementById("welcomeNote");
+
+    let pendingSession = null;
 
     function showRedBox(message) {
       codeAlertBox.textContent = message;
@@ -295,6 +351,15 @@
       const staffId = generateStaffId(role);
       const code = generateAccessCode();
 
+      pendingSession = {
+        toEmail,
+        staffName,
+        role,
+        staffId,
+        code,
+        expiresAt: Date.now() + 10 * 60 * 1000
+      };
+
       updateWelcomeNote(staffName, role);
       showRedBox(`جاري إرسال كود الدخول إلى ${staffName} (${toEmail})...`);
       sendCodeBtn.disabled = true;
@@ -309,13 +374,48 @@
 
       saveStaffRecord(toEmail, { name: staffName, role, staffId, lastSentAt: Date.now() });
 
+      verifyBox.classList.add("show");
+      codeInput.value = "";
+      codeInput.focus();
+
       if (result.sent) {
-        showRedBox(`تم إرسال الكود إلى ${staffName} على البريد ${toEmail}.`);
+        showRedBox(`تم إرسال الكود إلى ${staffName} على البريد ${toEmail}. أدخلي الكود أدناه للدخول.`);
       } else {
-        showRedBox(`تنبيه لـ ${staffName}: تعذر إرسال البريد (${result.reason}).`);
+        showRedBox(`تعذر إرسال البريد لـ ${staffName} (${result.reason}). كود التجربة المؤقت: ${code}`);
       }
 
       sendCodeBtn.disabled = false;
+    });
+
+    verifyCodeBtn.addEventListener("click", () => {
+      const entered = codeInput.value.trim();
+      if (!pendingSession) {
+        showRedBox("أرسلي كود الدخول أولاً.");
+        return;
+      }
+      if (Date.now() > pendingSession.expiresAt) {
+        showRedBox("انتهت صلاحية الكود، أرسلي كوداً جديداً.");
+        return;
+      }
+      if (entered !== pendingSession.code) {
+        showRedBox(`الكود غير صحيح يا ${pendingSession.staffName}، تحققي منه وأعيدي المحاولة.`);
+        return;
+      }
+
+      stepSend.style.display = "none";
+      verifyBox.classList.remove("show");
+      showRedBox(`تم التحقق بنجاح، أهلاً بك يا ${pendingSession.staffName}.`);
+      dashboardText.textContent =
+        `تم الدخول إلى RowadVision — الاسم: ${pendingSession.staffName} | الدور: ${pendingSession.role} | الرقم: ${pendingSession.staffId}`;
+      dashboardBox.classList.add("show");
+    });
+
+    logoutBtn.addEventListener("click", () => {
+      pendingSession = null;
+      dashboardBox.classList.remove("show");
+      stepSend.style.display = "block";
+      codeInput.value = "";
+      codeAlertBox.classList.remove("show");
     });
   </script>
 </body>
