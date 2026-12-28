@@ -1,0 +1,673 @@
+
+
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RowadVision | مجمع علاج الرواد الطبي</title>
+  <style>
+    :root {
+      --crimson: #C1272D;
+      --crimson-dark: #9B1D22;
+      --charcoal: #222222;
+      --slate: #555555;
+      --bg: #F8F9FA;
+      --card: #FFFFFF;
+      --border: #E2E6EA;
+      --ok: #198754;
+      --warn: #B45309;
+      --urgent: #B91C1C;
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Tahoma, Arial, sans-serif;
+      background: var(--bg);
+      color: var(--charcoal);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--card);
+      border-bottom: 3px solid var(--crimson);
+      padding: 14px 20px;
+      position: sticky;
+      top: 0;
+      z-index: 20;
+    }
+
+    .header-inner {
+      max-width: 1180px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+    }
+
+    .logo-box {
+      width: 48px;
+      height: 48px;
+      background: var(--crimson);
+      color: #fff;
+      border-radius: 8px;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 13px;
+      letter-spacing: 0.5px;
+    }
+
+    .brand h1 { margin: 0; font-size: 18px; }
+    .brand p { margin: 0; font-size: 12px; color: var(--slate); }
+
+    .controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    select, button, input[type="text"], textarea {
+      font-family: inherit;
+      font-size: 14px;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+      padding: 8px 12px;
+      background: #fff;
+      color: var(--charcoal);
+    }
+
+    button {
+      cursor: pointer;
+      font-weight: 600;
+      transition: 0.15s ease;
+    }
+
+    button.primary {
+      background: var(--crimson);
+      color: #fff;
+      border-color: var(--crimson);
+    }
+    button.primary:hover { background: var(--crimson-dark); }
+
+    button.ghost {
+      background: #fff;
+      color: var(--charcoal);
+    }
+    button.ghost.active {
+      background: var(--charcoal);
+      color: #fff;
+      border-color: var(--charcoal);
+    }
+
+    main {
+      max-width: 1180px;
+      margin: 20px auto;
+      padding: 0 16px 40px;
+      display: grid;
+      gap: 16px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px;
+    }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 16px;
+    }
+
+    .verification-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      background: #FFF5F5;
+      border: 1px solid #F3C6C8;
+      border-radius: 10px;
+      padding: 12px 14px;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .badge.draft { background: #FEF3C7; color: var(--warn); }
+    .badge.signed { background: #DCFCE7; color: var(--ok); }
+    .badge.status-ok { background: #DCFCE7; color: var(--ok); }
+    .badge.status-ab { background: #FEF3C7; color: var(--warn); }
+    .badge.status-ur { background: #FEE2E2; color: var(--urgent); }
+
+    .upload-box {
+      border: 2px dashed #CBD5E1;
+      border-radius: 12px;
+      padding: 18px;
+      text-align: center;
+      background: #FAFAFB;
+    }
+
+    .canvas-wrap {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-top: 12px;
+    }
+
+    canvas {
+      width: 100%;
+      height: 220px;
+      object-fit: contain;
+      background: #111;
+      border-radius: 8px;
+      border: 1px solid var(--border);
+    }
+
+    .checks {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(170px, 1fr));
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .check-item {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 8px 10px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      background: #FAFAFB;
+      font-size: 13px;
+    }
+
+    .disclaimer {
+      font-size: 12px;
+      color: var(--slate);
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      margin-top: 12px;
+    }
+
+    .voice-note {
+      font-size: 12px;
+      color: var(--slate);
+      margin-top: 8px;
+    }
+
+    .hidden { display: none !important; }
+
+    @media print {
+      header, .no-print { display: none !important; }
+      body { background: #fff; }
+      .card { border: 1px solid #ccc; break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="header-inner">
+      <div class="brand">
+        <div class="logo-box">RV</div>
+        <div>
+          <h1 id="t-appTitle">RowadVision</h1>
+          <p id="t-orgName">مجمع علاج الرواد الطبي — فحص الجودة والفرز الأولي</p>
+        </div>
+      </div>
+
+      <div class="controls no-print">
+        <select id="langSelect" aria-label="Language">
+          <option value="ar">العربية</option>
+          <option value="en">English</option>
+          <option value="fr">Français</option>
+          <option value="ur">اردو</option>
+          <option value="id">Bahasa Indonesia</option>
+          <option value="tl">Tagalog</option>
+        </select>
+        <button class="ghost active" id="modePhysicianBtn" type="button">وضع الطبيب</button>
+        <button class="ghost" id="modePatientBtn" type="button">نسخة المراجع</button>
+        <button class="ghost" id="speakBtn" type="button">🔊 قراءة صوتية</button>
+        <button class="ghost hidden" id="stopSpeakBtn" type="button">⏹ إيقاف</button>
+        <button class="primary" id="printPdfBtn" type="button">تصدير / طباعة PDF</button>
+        <button class="ghost" id="exportPngBtn" type="button">حفظ PNG</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="reportRoot">
+    <!-- Verification Pass -->
+    <section class="card verification-bar">
+      <div>
+        <strong id="t-sessionLabel">رقم الجلسة:</strong>
+        <code id="sessionId">RV-2026-8492</code>
+        <span id="signBadge" class="badge draft">مسودة استرشادية — غير معتمدة</span>
+      </div>
+      <div id="signMeta" style="font-size: 13px; color: var(--slate);">
+        المعالجة محلية 100% داخل المتصفح
+      </div>
+    </section>
+
+    <!-- Upload & QC -->
+    <section class="card grid-2">
+      <div>
+        <h2 id="t-uploadTitle" style="margin-top:0;">رفع صورة الأشعة وفحص الجودة</h2>
+        <div class="upload-box no-print">
+          <input type="file" id="fileInput" accept="image/*" />
+          <div style="margin-top: 10px; display: flex; gap: 8px; justify-content: center; flex-wrap: wrap;">
+            <button type="button" class="primary" id="simNormalBtn">تجربة: سليم</button>
+            <button type="button" class="ghost" id="simAbnormalBtn">تجربة: غير سليم</button>
+            <button type="button" class="ghost" id="simUrgentBtn">تجربة: مراجعة فورية</button>
+          </div>
+        </div>
+        <div class="canvas-wrap">
+          <div>
+            <small id="t-origLabel">الصورة الأصلية</small>
+            <canvas id="origCanvas" width="420" height="260"></canvas>
+          </div>
+          <div>
+            <small id="t-heatLabel">خريطة التباين الاسترشادية</small>
+            <canvas id="heatCanvas" width="420" height="260"></canvas>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h2 id="t-summaryTitle" style="margin-top:0;">ملخص التقييم</h2>
+        <div style="display:flex; gap:10px; flex-wrap:wrap; align-items:center; margin-bottom:10px;">
+          <span id="statusBadge" class="badge status-ok">سليم</span>
+          <span id="calibScore" style="font-size:13px; color:var(--slate);">QC: 91%</span>
+        </div>
+        <ul id="qcMetrics" style="margin:0 0 12px; padding-inline-start:18px; font-size:14px;">
+          <li>—</li>
+          <li>أداة فرز أولية داعمة للقرار؛ يُنصح بمراجعة الطبيب للتأكيد.</li>
+        </ul>
+        <div id="physicianNoteView" style="background:#F8F9FA; border:1px solid var(--border); border-radius:8px; padding:10px; font-size:14px;">
+          <strong id="t-noteViewLabel">ملاحظة المراجعة:</strong> <span id="noteTextView">أداة فرز أولية داعمة للقرار؛ يُنصح بمراجعة الطبيب للتأكيد.</span>
+        </div>
+        <div id="voiceStatus" class="voice-note no-print"></div>
+        <div class="disclaimer" id="t-disclaimer">
+          تنويه: هذا النظام يدعم ضبط الجودة والفرز الأولي المرجعي ولا يغني عن التشخيص الطبي النهائي المعتمد.
+        </div>
+      </div>
+    </section>
+
+    <!-- Physician Mode -->
+    <section class="card" id="physicianSection">
+      <h2 id="t-physTitle" style="margin-top:0;">تعديل واعتماد الطبيب</h2>
+      <div class="grid-2">
+        <div>
+          <label for="statusSelect"><strong id="t-statusLabel">الحالة:</strong></label><br />
+          <select id="statusSelect" style="width:100%; margin-top:6px;">
+            <option value="ok">سليم</option>
+            <option value="abnormal">غير سليم</option>
+            <option value="urgent">غير سليم — مراجعة الطبيب فوراً</option>
+          </select>
+        </div>
+        <div>
+          <label for="doctorNameInput"><strong id="t-docLabel">اسم / رمز الطبيب المعتمد:</strong></label><br />
+          <input type="text" id="doctorNameInput" placeholder="د. ..." style="width:100%; margin-top:6px;" />
+        </div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <strong id="t-findingsLabel">الأنماط الاحتمالية (اختياري):</strong>
+        <div class="checks" id="findingsChecks">
+          <label class="check-item"><input type="checkbox" value="fracture" /> <span data-f="fracture">كسر</span></label>
+          <label class="check-item"><input type="checkbox" value="inflammation" /> <span data-f="inflammation">التهاب</span></label>
+          <label class="check-item"><input type="checkbox" value="rickets" /> <span data-f="rickets">كساح</span></label>
+          <label class="check-item"><input type="checkbox" value="osteoporosis" /> <span data-f="osteoporosis">هشاشة</span></label>
+          <label class="check-item"><input type="checkbox" value="other" id="otherFindingCheckbox" /> <span data-f="other">آخر</span></label>
+        </div>
+        <div id="otherFindingWrap" class="hidden" style="margin-top:8px;">
+          <label for="otherFindingInput"><strong id="t-otherLabel">تحديد نمط آخر:</strong></label>
+          <input type="text" id="otherFindingInput" placeholder="اكتب الملاحظة أو النمط الآخر..." style="width:100%; margin-top:6px;" />
+        </div>
+      </div>
+
+      <div style="margin-top:14px;">
+        <label for="noteInput"><strong id="t-noteLabel">ملاحظة الطبيب:</strong></label>
+        <textarea id="noteInput" rows="2" style="width:100%; margin-top:6px;">أداة فرز أولية داعمة للقرار؛ يُنصح بمراجعة الطبيب للتأكيد.</textarea>
+      </div>
+
+      <div class="no-print" style="margin-top:12px; display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="button" class="primary" id="signOffBtn">اعتماد التقرير</button>
+        <button type="button" class="ghost" id="unlockDraftBtn">إعادة إلى مسودة</button>
+      </div>
+    </section>
+
+    <!-- Patient Mode -->
+    <section class="card hidden" id="patientSection">
+      <h2 id="t-patTitle" style="margin-top:0;">نسخة المراجع الذكية</h2>
+      <div class="grid-2">
+        <div>
+          <label for="requestReason"><strong id="t-reasonLabel">سبب طلب التقرير:</strong></label>
+          <select id="requestReason" style="width:100%; margin-top:6px;">
+            <option value="followup">متابعة طبية</option>
+            <option value="record">ملف شخصي</option>
+            <option value="insurance">استفسار تأمين</option>
+          </select>
+          <div id="routingBox" style="margin-top:12px; padding:12px; border-radius:8px; background:#F8F9FA; border:1px solid var(--border);"></div>
+        </div>
+        <div>
+          <strong id="t-glossaryTitle">قاموس مبسّط للمراجع</strong>
+          <ul style="margin:8px 0 0; padding-inline-start:18px; font-size:14px;">
+            <li id="t-gl1"><strong>جودة الصورة:</strong> وضوح الإضاءة والتباين لإمكانية قراءتها.</li>
+            <li id="t-gl2"><strong>مؤشر المواءمة:</strong> درجة تطابق الفحص مع النطاق المرجعي.</li>
+            <li id="t-gl3"><strong>الأنماط الاحتمالية:</strong> نقاط استرشادية يراجعها الطبيب للتأكيد.</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const i18n = {
+      ar: {
+        dir: "rtl", appTitle: "RowadVision", orgName: "مجمع علاج الرواد الطبي — فحص الجودة والفرز الأولي",
+        print: "تصدير / طباعة PDF", png: "حفظ PNG", physBtn: "وضع الطبيب", patBtn: "نسخة المراجع",
+        speak: "🔊 قراءة صوتية", stopSpeak: "⏹ إيقاف",
+        voiceFallback: "تم تشغيل القراءة الصوتية (قد يختلف توفر بعض الأصوات حسب الجهاز).",
+        voiceUnsupported: "المتصفح الحالي لا يدعم القراءة الصوتية.",
+        ok: "سليم", abnormal: "غير سليم", urgent: "غير سليم — مراجعة الطبيب فوراً",
+        draft: "مسودة استرشادية — غير معتمدة", signed: "معتمد بعد مراجعة الطبيب",
+        findings: { fracture: "كسر", inflammation: "التهاب", rickets: "كساح", osteoporosis: "هشاشة", other: "آخر" },
+        otherLabel: "تحديد نمط آخر:", otherPlaceholder: "اكتب الملاحظة أو النمط الآخر..."
+      },
+      en: {
+        dir: "ltr", appTitle: "RowadVision", orgName: "Rowad Al-Eilaj Medical Complex — QC & Triage",
+        print: "Export / Print PDF", png: "Save PNG", physBtn: "Physician Mode", patBtn: "Patient View",
+        speak: "🔊 Read Aloud", stopSpeak: "⏹ Stop",
+        voiceFallback: "Audio playback started (voice availability varies by device).",
+        voiceUnsupported: "This browser does not support speech synthesis.",
+        ok: "Normal", abnormal: "Abnormal", urgent: "Abnormal — Immediate Physician Review",
+        draft: "Advisory Draft — Unreviewed", signed: "Physician Signed & Approved",
+        findings: { fracture: "Fracture", inflammation: "Inflammation", rickets: "Rickets", osteoporosis: "Osteoporosis", other: "Other" },
+        otherLabel: "Specify other pattern:", otherPlaceholder: "Enter custom observation..."
+      },
+      fr: {
+        dir: "ltr", appTitle: "RowadVision", orgName: "Complexe Médical Rowad Al-Eilaj — CQ & Triage",
+        print: "Exporter / Imprimer PDF", png: "Enregistrer PNG", physBtn: "Mode Médecin", patBtn: "Vue Patient",
+        speak: "🔊 Lecture audio", stopSpeak: "⏹ Arrêter",
+        voiceFallback: "Lecture audio démarrée (disponibilité des voix selon l'appareil).",
+        voiceUnsupported: "Ce navigateur ne prend pas en charge la synthèse vocale.",
+        ok: "Normal", abnormal: "Anormal", urgent: "Anormal — Avis médical immédiat",
+        draft: "Brouillon indicatif — Non validé", signed: "Validé par le médecin",
+        findings: { fracture: "Fracture", inflammation: "Inflammation", rickets: "Rachitisme", osteoporosis: "Ostéoporose", other: "Autre" },
+        otherLabel: "Préciser un autre motif :", otherPlaceholder: "Saisir une observation..."
+      },
+      ur: {
+        dir: "rtl", appTitle: "RowadVision", orgName: "رواد العلاج میڈیکل کمپلیکس — معیار اور ابتدائی جانچ",
+        print: "PDF پرنٹ / محفوظ کریں", png: "PNG محفوظ کریں", physBtn: "ڈاکٹر موڈ", patBtn: "مراجع کا نسخہ",
+        speak: "🔊 آواز میں سنیں", stopSpeak: "⏹ روکیں",
+        voiceFallback: "آڈیو شروع ہو گئی ہے (آواز کی دستیابی آلہ پر منحصر ہے)۔",
+        voiceUnsupported: "یہ براؤزر صوتی پڑھنے کی سہولت نہیں دیتا۔",
+        ok: "نارمل", abnormal: "غیر نارمل", urgent: "غیر نارمل — فوری ڈاکٹر سے رجوع کریں",
+        draft: "ابتدائی مسودہ — غیر مصدقہ", signed: "ڈاکٹر سے تصدیق شدہ",
+        findings: { fracture: "فریکچر", inflammation: "سوزش", rickets: "سوکھا پن", osteoporosis: "ہڈیوں کی کمزوری", other: "دیگر" },
+        otherLabel: "دیگر کیفیت لکھیں:", otherPlaceholder: "ملاحظہ درج کریں..."
+      },
+      id: {
+        dir: "ltr", appTitle: "RowadVision", orgName: "Kompleks Medis Rowad Al-Eilaj — QC & Triase",
+        print: "Ekspor / Cetak PDF", png: "Simpan PNG", physBtn: "Mode Dokter", patBtn: "Tampilan Pasien",
+        speak: "🔊 Baca Keras", stopSpeak: "⏹ Berhenti",
+        voiceFallback: "Pemutaran suara dimulai (ketersediaan suara tergantung perangkat).",
+        voiceUnsupported: "Browser ini tidak mendukung pembacaan suara.",
+        ok: "Normal", abnormal: "Tidak Normal", urgent: "Tidak Normal — Segera Periksa Dokter",
+        draft: "Draf Anjuran — Belum Ditinjau", signed: "Disetujui Dokter",
+        findings: { fracture: "Fraktur", inflammation: "Inflamasi", rickets: "Rakhitis", osteoporosis: "Osteoporosis", other: "Lainnya" },
+        otherLabel: "Sebutkan pola lainnya:", otherPlaceholder: "Tulis catatan khusus..."
+      },
+      tl: {
+        dir: "ltr", appTitle: "RowadVision", orgName: "Rowad Al-Eilaj Medical Complex — QC at Triage",
+        print: "I-export / I-print PDF", png: "I-save PNG", physBtn: "Mode ng Doktor", patBtn: "View ng Pasyente",
+        speak: "🔊 Basahin nang Malakas", stopSpeak: "⏹ Ihinto",
+        voiceFallback: "Nagsimula ang pagbasa (depende sa device ang boses).",
+        voiceUnsupported: "Hindi suportado ng browser na ito ang text-to-speech.",
+        ok: "Normal", abnormal: "Hindi Normal", urgent: "Hindi Normal — Agarang Pagsusuri ng Doktor",
+        draft: "Draft — Hindi pa Nasusuri", signed: "Aprubado ng Doktor",
+        findings: { fracture: "Bali sa buto", inflammation: "Pamamaga", rickets: "Rickets", osteoporosis: "Osteoporosis", other: "Iba pa" },
+        otherLabel: "Tukuyin ang iba pang obserbasyon:", otherPlaceholder: "Ilagay ang tala..."
+      }
+    };
+
+    const speechLangMap = {
+      ar: "ar-SA",
+      en: "en-US",
+      fr: "fr-FR",
+      ur: "ur-PK",
+      id: "id-ID",
+      tl: "tl-PH"
+    };
+
+    const state = {
+      lang: "ar",
+      mode: "physician",
+      status: "ok",
+      signed: false,
+      doctor: "",
+      score: 91
+    };
+
+    const origCanvas = document.getElementById("origCanvas");
+    const heatCanvas = document.getElementById("heatCanvas");
+    const speakBtn = document.getElementById("speakBtn");
+    const stopSpeakBtn = document.getElementById("stopSpeakBtn");
+    const voiceStatus = document.getElementById("voiceStatus");
+
+    function drawSample(type) {
+      const oCtx = origCanvas.getContext("2d");
+      const hCtx = heatCanvas.getContext("2d");
+      oCtx.fillStyle = "#16181D";
+      oCtx.fillRect(0, 0, origCanvas.width, origCanvas.height);
+
+      oCtx.strokeStyle = "#CBD5E1";
+      oCtx.lineWidth = 18;
+      oCtx.beginPath();
+      oCtx.moveTo(90, 210);
+      oCtx.lineTo(210, 50);
+      oCtx.stroke();
+
+      hCtx.fillStyle = "#111827";
+      hCtx.fillRect(0, 0, heatCanvas.width, heatCanvas.height);
+      const grad = hCtx.createRadialGradient(210, 130, 10, 210, 130, type === "ok" ? 60 : 120);
+      grad.addColorStop(0, type === "urgent" ? "rgba(220,38,38,0.85)" : type === "abnormal" ? "rgba(245,158,11,0.75)" : "rgba(16,185,129,0.55)");
+      grad.addColorStop(1, "rgba(0,0,0,0)");
+      hCtx.fillStyle = grad;
+      hCtx.fillRect(0, 0, heatCanvas.width, heatCanvas.height);
+
+      state.status = type;
+      state.score = type === "ok" ? 93 : type === "abnormal" ? 88 : 90;
+      document.getElementById("statusSelect").value = type;
+      render();
+    }
+
+    function getSelectedFindings() {
+      const d = i18n[state.lang];
+      const checks = [...document.querySelectorAll("#findingsChecks input[type=checkbox]:checked")];
+      const items = [];
+      for (const c of checks) {
+        if (c.value === "other") {
+          const custom = document.getElementById("otherFindingInput").value.trim();
+          items.push(custom ? `${d.findings.other}: ${custom}` : d.findings.other);
+        } else {
+          items.push(d.findings[c.value]);
+        }
+      }
+      return items;
+    }
+
+    function stopSpeech() {
+      if ("speechSynthesis" in window) {
+        window.speechSynthesis.cancel();
+      }
+      speakBtn.classList.remove("hidden");
+      stopSpeakBtn.classList.add("hidden");
+    }
+
+    function buildReportSpeechText() {
+      const d = i18n[state.lang];
+      const findings = getSelectedFindings().join(", ");
+      const note = document.getElementById("noteInput").value.trim();
+      const signStatus = state.signed ? d.signed : d.draft;
+      const routing = document.getElementById("routingBox").textContent.trim();
+
+      return [
+        `${d.appTitle}. ${signStatus}.`,
+        `${d[state.status]}.`,
+        findings ? `${findings}.` : "",
+        note ? `${note}.` : "",
+        state.mode === "patient" ? routing : ""
+      ].filter(Boolean).join(" ");
+    }
+
+    function render() {
+      const d = i18n[state.lang];
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = d.dir;
+
+      document.getElementById("t-appTitle").textContent = d.appTitle;
+      document.getElementById("t-orgName").textContent = d.orgName;
+      document.getElementById("printPdfBtn").textContent = d.print;
+      document.getElementById("exportPngBtn").textContent = d.png;
+      document.getElementById("modePhysicianBtn").textContent = d.physBtn;
+      document.getElementById("modePatientBtn").textContent = d.patBtn;
+      speakBtn.textContent = d.speak;
+      stopSpeakBtn.textContent = d.stopSpeak;
+      document.getElementById("t-otherLabel").textContent = d.otherLabel;
+      document.getElementById("otherFindingInput").placeholder = d.otherPlaceholder;
+
+      document.querySelectorAll("[data-f]").forEach(el => {
+        const key = el.getAttribute("data-f");
+        if (d.findings[key]) el.textContent = d.findings[key];
+      });
+
+      const otherChecked = document.getElementById("otherFindingCheckbox").checked;
+      document.getElementById("otherFindingWrap").classList.toggle("hidden", !otherChecked);
+
+      const statusBadge = document.getElementById("statusBadge");
+      statusBadge.className = "badge " + (state.status === "ok" ? "status-ok" : state.status === "abnormal" ? "status-ab" : "status-ur");
+      statusBadge.textContent = d[state.status];
+
+      document.getElementById("calibScore").textContent = `QC: ${state.score}%`;
+
+      const findings = getSelectedFindings();
+      document.getElementById("qcMetrics").innerHTML = `
+        <li>${findings.length ? findings.join("، ") : "—"}</li>
+        <li>${document.getElementById("noteInput").value.trim() || "—"}</li>
+      `;
+      document.getElementById("noteTextView").textContent = document.getElementById("noteInput").value.trim();
+
+      const signBadge = document.getElementById("signBadge");
+      signBadge.className = "badge " + (state.signed ? "signed" : "draft");
+      signBadge.textContent = state.signed ? d.signed : d.draft;
+      document.getElementById("signMeta").textContent = state.signed && state.doctor ? `${d.signed} — ${state.doctor}` : "";
+
+      const isPhys = state.mode === "physician";
+      document.getElementById("physicianSection").classList.toggle("hidden", !isPhys);
+      document.getElementById("patientSection").classList.toggle("hidden", isPhys);
+      document.getElementById("modePhysicianBtn").classList.toggle("active", isPhys);
+      document.getElementById("modePatientBtn").classList.toggle("active", !isPhys);
+
+      const reason = document.getElementById("requestReason").value;
+      const routeMsg = state.status === "ok"
+        ? "متابعة روتينية أو حفظ في الملف الشخصي."
+        : state.status === "abnormal"
+          ? "يُنصح بحجز موعد مراجعة مع الطبيب المختص."
+          : "أولوية مراجعة الطبيب فوراً.";
+      document.getElementById("routingBox").textContent = `${routeMsg} (${reason})`;
+    }
+
+    speakBtn.addEventListener("click", () => {
+      const d = i18n[state.lang];
+      if (!("speechSynthesis" in window)) {
+        voiceStatus.textContent = d.voiceUnsupported;
+        return;
+      }
+
+      stopSpeech();
+      const utterance = new SpeechSynthesisUtterance(buildReportSpeechText());
+      const targetLang = speechLangMap[state.lang] || "ar-SA";
+      utterance.lang = targetLang;
+      utterance.rate = 0.95;
+
+      const voices = window.speechSynthesis.getVoices();
+      const matchVoice = voices.find(v => v.lang.toLowerCase().startsWith(state.lang));
+      if (matchVoice) utterance.voice = matchVoice;
+
+      utterance.onstart = () => {
+        speakBtn.classList.add("hidden");
+        stopSpeakBtn.classList.remove("hidden");
+        voiceStatus.textContent = d.voiceFallback;
+      };
+      utterance.onend = stopSpeech;
+      utterance.onerror = stopSpeech;
+
+      window.speechSynthesis.speak(utterance);
+    });
+
+    stopSpeakBtn.addEventListener("click", stopSpeech);
+
+    document.getElementById("langSelect").addEventListener("change", e => {
+      stopSpeech();
+      state.lang = e.target.value;
+      render();
+    });
+    document.getElementById("modePhysicianBtn").addEventListener("click", () => { stopSpeech(); state.mode = "physician"; render(); });
+    document.getElementById("modePatientBtn").addEventListener("click", () => { stopSpeech(); state.mode = "patient"; render(); });
+    document.getElementById("statusSelect").addEventListener("change", e => { state.status = e.target.value; render(); });
+    document.getElementById("signOffBtn").addEventListener("click", () => {
+      state.signed = true;
+      state.doctor = document.getElementById("doctorNameInput").value.trim() || "Physician";
+      render();
+    });
+    document.getElementById("unlockDraftBtn").addEventListener("click", () => { state.signed = false; render(); });
+    document.querySelectorAll("#findingsChecks input, #otherFindingInput, #noteInput, #requestReason").forEach(el => {
+      el.addEventListener("input", render);
+      el.addEventListener("change", render);
+    });
+    document.getElementById("simNormalBtn").addEventListener("click", () => drawSample("ok"));
+    document.getElementById("simAbnormalBtn").addEventListener("click", () => drawSample("abnormal"));
+    document.getElementById("simUrgentBtn").addEventListener("click", () => drawSample("urgent"));
+    document.getElementById("fileInput").addEventListener("change", e => {
+      const file = e.target.files?.[0];
+      if (!file) return;
+      const img = new Image();
+      img.onload = () => {
+        const ctx = origCanvas.getContext("2d");
+        ctx.clearRect(0, 0, origCanvas.width, origCanvas.height);
+        ctx.drawImage(img, 0, 0, origCanvas.width, origCanvas.height);
+        drawSample("abnormal");
+      };
+      img.src = URL.createObjectURL(file);
+    });
+    document.getElementById("printPdfBtn").addEventListener("click", () => window.print());
+    document.getElementById("exportPngBtn").addEventListener("click", () => {
+      const link = document.createElement("a");
+      link.download = `RowadVision-${document.getElementById("sessionId").textContent}.png`;
+      link.href = origCanvas.toDataURL("image/png");
+      link.click();
+    });
+
+    drawSample("ok");
+  </script>
+</body>
+</html>
