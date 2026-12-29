@@ -3,82 +3,218 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>RowadVision — تسجيل الدخول</title>
+  <title>RowadVision — مجمع علاج الرواد الطبي</title>
   <style>
+    :root {
+      --red: #b91c1c;
+      --red-dark: #7f1d1d;
+      --bg: #f8fafc;
+      --card: #ffffff;
+      --text: #0f172a;
+      --muted: #475569;
+      --border: #cbd5e1;
+    }
+    * { box-sizing: border-box; }
     body {
       margin: 0;
       font-family: system-ui, -apple-system, "Segoe UI", Tahoma, sans-serif;
-      background: #f8fafc;
-      color: #0f172a;
+      background: var(--bg);
+      color: var(--text);
+    }
+
+    /* 1. شاشة البداية الحمراء */
+    #splash {
+      min-height: 100vh;
+      background: linear-gradient(160deg, var(--red-dark), var(--red));
+      color: #fff;
       display: grid;
       place-items: center;
-      min-height: 100vh;
-      padding: 16px;
+      text-align: center;
+      padding: 24px;
+      cursor: pointer;
     }
-    .box {
-      width: 100%;
-      max-width: 420px;
+    .splash-inner {
+      max-width: 520px;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 14px;
+    }
+    .logo-ring {
+      width: 92px;
+      height: 92px;
+      border-radius: 24px;
+      border: 2px solid rgba(255,255,255,0.85);
+      background: rgba(255,255,255,0.12);
+      display: grid;
+      place-items: center;
+    }
+    #splash h1 { margin: 0; font-size: 2.6rem; letter-spacing: 0.5px; color: #fff; }
+    #splash p  { margin: 0; font-size: 1.25rem; color: #fff; font-weight: 600; }
+    .enter-pill {
+      margin-top: 10px;
+      padding: 12px 28px;
+      border-radius: 999px;
       background: #fff;
-      border: 1px solid #cbd5e1;
-      border-radius: 14px;
-      padding: 22px;
+      color: var(--red-dark);
+      font-weight: 800;
+      font-size: 1rem;
     }
-    h1 { margin: 0 0 6px; font-size: 1.3rem; }
-    p { margin: 0 0 16px; color: #475569; font-size: 0.92rem; }
-    label { display: block; font-weight: 700; margin-bottom: 6px; font-size: 0.9rem; }
+
+    /* 2. صفحة بوابة الدخول */
+    #gate {
+      display: none;
+      min-height: 100vh;
+      place-items: center;
+      padding: 20px;
+    }
+    #gate.show { display: grid; }
+    .gate-card {
+      width: 100%;
+      max-width: 460px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 12px 28px rgba(15,23,42,0.08);
+    }
+    .gate-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+    label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; }
     input {
       width: 100%;
-      box-sizing: border-box;
-      padding: 11px;
-      border: 1px solid #cbd5e1;
+      padding: 11px 12px;
+      border: 1px solid var(--border);
       border-radius: 10px;
-      margin-bottom: 12px;
       font-size: 0.95rem;
+      margin-bottom: 12px;
     }
-    button {
+    .btn {
       width: 100%;
       padding: 12px;
       border: 0;
       border-radius: 10px;
-      background: #dc2626;
+      background: var(--red);
       color: #fff;
-      font-weight: 700;
+      font-weight: 800;
       font-size: 1rem;
       cursor: pointer;
+      margin-bottom: 8px;
     }
-    .msg {
+    .btn-ghost {
+      background: #0f172a;
+      font-size: 0.92rem;
+    }
+    .btn-link {
+      background: transparent;
+      color: var(--muted);
+      width: auto;
+      padding: 4px 8px;
+      font-size: 0.85rem;
+      margin: 0;
+    }
+    .status {
       display: none;
-      margin-top: 12px;
-      padding: 11px;
+      padding: 10px 12px;
       border-radius: 10px;
       background: #fef2f2;
-      border: 1px solid #dc2626;
-      color: #991b1b;
+      border: 1px solid var(--red);
+      color: var(--red-dark);
       font-weight: 700;
       font-size: 0.9rem;
+      margin-top: 8px;
     }
-    .msg.show { display: block; }
-    #verifyArea { display: none; margin-top: 14px; padding-top: 14px; border-top: 1px dashed #cbd5e1; }
-    #verifyArea.show { display: block; }
+    .status.show { display: block; }
+    #otpArea { display: none; border-top: 1px dashed var(--border); padding-top: 12px; margin-top: 8px; }
+    #otpArea.show { display: block; }
+
+    /* 3. واجهة النظام بعد الدخول */
+    #app { display: none; max-width: 1000px; margin: 24px auto; padding: 0 16px; }
+    #app.show { display: block; }
+    .app-bar {
+      background: var(--red);
+      color: #fff;
+      padding: 16px 20px;
+      border-radius: 14px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+    .app-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      margin-top: 14px;
+    }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h1>بوابة RowadVision</h1>
-    <p>أدخلي بريدك لإرسال كود التحقق</p>
 
-    <label for="email">البريد الإلكتروني</label>
-    <input id="email" type="email" placeholder="adhari133@gmail.com" autocomplete="email" />
-    <button id="sendBtn" type="button">إرسال الكود</button>
+  <!-- 1. شاشة البداية -->
+  <section id="splash" role="button" tabindex="0" aria-label="الانتقال إلى بوابة الدخول">
+    <div class="splash-inner">
+      <div class="logo-ring" aria-hidden="true">
+        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+          <path d="M24 8V40M8 24H40" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
+          <circle cx="24" cy="24" r="18" stroke="#fff" stroke-width="2.5" stroke-dasharray="5 5"/>
+        </svg>
+      </div>
+      <h1>RowadVision</h1>
+      <p>مجمع علاج الرواد الطبي</p>
+      <div class="enter-pill">دخول البوابة</div>
+    </div>
+  </section>
 
-    <div id="verifyArea">
-      <label for="code">كود التحقق</label>
-      <input id="code" type="text" inputmode="numeric" maxlength="6" placeholder="123456" />
-      <button id="verifyBtn" type="button">تأكيد الدخول</button>
+  <!-- 2. صفحة بوابة الدخول -->
+  <section id="gate">
+    <div class="gate-card">
+      <div class="gate-head">
+        <div>
+          <h2 style="margin:0;font-size:1.25rem;">بوابة الدخول</h2>
+          <small style="color:var(--muted);">RowadVision — مجمع علاج الرواد الطبي</small>
+        </div>
+        <button id="backSplashBtn" class="btn btn-link" type="button">رجوع</button>
+      </div>
+
+      <label for="emailInput">البريد الإلكتروني</label>
+      <input id="emailInput" type="email" placeholder="adhari133@gmail.com" autocomplete="email" />
+
+      <button id="sendCodeBtn" class="btn" type="button">إرسال كود التحقق</button>
+
+      <div id="otpArea">
+        <label for="otpInput">كود التحقق</label>
+        <input id="otpInput" type="text" inputmode="numeric" maxlength="6" placeholder="123456" />
+        <button id="verifyBtn" class="btn" type="button">تأكيد الدخول</button>
+      </div>
+
+      <button id="directOwnerBtn" class="btn btn-ghost" type="button">دخول مباشر بالبريد المالك (للاختبار)</button>
+
+      <div id="gateStatus" class="status"></div>
+    </div>
+  </section>
+
+  <!-- 3. النظام بعد الدخول -->
+  <section id="app">
+    <div class="app-bar">
+      <div>
+        <div style="font-weight:800;font-size:1.15rem;">RowadVision — مجمع علاج الرواد الطبي</div>
+        <div id="sessionText" style="font-size:0.9rem;opacity:0.95;"></div>
+      </div>
+      <button id="logoutBtn" class="btn" style="width:auto;margin:0;background:#0f172a;padding:9px 14px;" type="button">خروج</button>
     </div>
 
-    <div id="msg" class="msg"></div>
-  </div>
+    <div class="app-card">
+      <h3 style="margin:0 0 8px;">تم الدخول بنجاح</h3>
+      <p id="roleNote" style="margin:0;color:var(--muted);"></p>
+    </div>
+  </section>
 
   <script>
     const EMAILJS = {
@@ -86,41 +222,56 @@
       templateId: "template_v8qkmyi",
       publicKey: "Xv8iY-AKXbW0XdxRK"
     };
-
     const OWNER_EMAIL = "adhari133@gmail.com";
-    let sessionCode = null;
 
-    const emailEl = document.getElementById("email");
-    const sendBtn = document.getElementById("sendBtn");
-    const verifyArea = document.getElementById("verifyArea");
-    const codeEl = document.getElementById("code");
-    const verifyBtn = document.getElementById("verifyBtn");
-    const msgEl = document.getElementById("msg");
+    const splash = document.getElementById("splash");
+    const gate = document.getElementById("gate");
+    const app = document.getElementById("app");
+    const emailInput = document.getElementById("emailInput");
+    const otpArea = document.getElementById("otpArea");
+    const otpInput = document.getElementById("otpInput");
+    const gateStatus = document.getElementById("gateStatus");
 
-    function showMsg(text) {
-      msgEl.textContent = text;
-      msgEl.classList.add("show");
+    let pending = null;
+
+    function setStatus(msg) {
+      gateStatus.textContent = msg;
+      gateStatus.classList.add("show");
     }
 
-    sendBtn.addEventListener("click", async () => {
-      const email = emailEl.value.trim().toLowerCase();
-      if (!email.includes("@")) {
-        showMsg("اكتبي بريد إلكتروني صحيح.");
-        return;
-      }
+    function goGate() {
+      splash.style.display = "none";
+      app.classList.remove("show");
+      gate.classList.add("show");
+    }
+
+    function openApp(email) {
+      const normalized = (email || "").trim().toLowerCase();
+      const isOwner = normalized === OWNER_EMAIL;
+      gate.classList.remove("show");
+      app.classList.add("show");
+      document.getElementById("sessionText").textContent =
+        `المستخدم: ${normalized || "غير محدد"} | الصلاحية: ${isOwner ? "المالك (عذاري خالد الحارثي)" : "محدودة"}`;
+      document.getElementById("roleNote").textContent = isOwner
+        ? "مفعّل: صلاحيات المالك الكاملة مرتبطة بالبريد adhari133@gmail.com."
+        : "مفعّل: صلاحية محدودة لأن البريد لا يطابق بريد المالك.";
+    }
+
+    splash.addEventListener("click", goGate);
+    splash.addEventListener("keydown", e => { if (e.key === "Enter" || e.key === " ") goGate(); });
+    document.getElementById("backSplashBtn").addEventListener("click", () => {
+      gate.classList.remove("show");
+      splash.style.display = "grid";
+    });
+
+    document.getElementById("sendCodeBtn").addEventListener("click", async () => {
+      const email = emailInput.value.trim().toLowerCase();
+      if (!email.includes("@")) return setStatus("اكتبي بريداً إلكترونياً صحيحاً.");
 
       const code = String(Math.floor(100000 + Math.random() * 900000));
-      const isOwner = email === OWNER_EMAIL;
-
-      sessionCode = {
-        email,
-        code,
-        role: isOwner ? "owner" : "guest",
-        expires: Date.now() + 10 * 60 * 1000
-      };
-
-      sendBtn.disabled = true;
-      showMsg("جاري إرسال الكود...");
+      pending = { email, code, expires: Date.now() + 10 * 60 * 1000 };
+      otpArea.classList.add("show");
+      setStatus("جاري إرسال الكود...");
 
       try {
         const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
@@ -132,41 +283,39 @@
             user_id: EMAILJS.publicKey,
             template_params: {
               to_email: email,
-              staff_name: isOwner ? "المالك" : "مستخدم",
-              role: sessionCode.role,
-              staff_id: isOwner ? "OWN-001" : "GST-001",
+              staff_name: email === OWNER_EMAIL ? "عذاري خالد الحارثي" : "مستخدم",
+              role: email === OWNER_EMAIL ? "Owner" : "Staff",
+              staff_id: email === OWNER_EMAIL ? "OWN-001" : "STF-001",
               access_code: code,
-              portal_url: window.location.href
+              portal_url: location.href
             }
           })
         });
-
-        verifyArea.classList.add("show");
-        if (res.ok) {
-          showMsg("تم إرسال الكود إلى بريدك. أدخليه لتأكيد الدخول.");
-        } else {
-          showMsg(`تعذر إرسال البريد (HTTP ${res.status}).`);
-        }
+        setStatus(res.ok ? `تم إرسال الكود إلى ${email}.` : `تعذر الإرسال (HTTP ${res.status}) — جربي الدخول المباشر أو أعيدي المحاولة.`);
       } catch {
-        verifyArea.classList.add("show");
-        showMsg("تعذر الاتصال بخدمة البريد.");
-      } finally {
-        sendBtn.disabled = false;
+        setStatus("تعذر الاتصال بخدمة البريد — تأكدي من الاتصال أو جربي الدخول المباشر.");
       }
     });
 
-    verifyBtn.addEventListener("click", () => {
-      if (!sessionCode) return showMsg("أرسلي الكود أولاً.");
-      if (Date.now() > sessionCode.expires) return showMsg("انتهت صلاحية الكود.");
-      if (codeEl.value.trim() !== sessionCode.code) return showMsg("الكود غير صحيح.");
+    document.getElementById("verifyBtn").addEventListener("click", () => {
+      if (!pending || Date.now() > pending.expires) return setStatus("أرسلي كوداً جديداً أولاً.");
+      if (otpInput.value.trim() !== pending.code) return setStatus("الكود غير صحيح.");
+      openApp(pending.email);
+    });
 
-      localStorage.setItem("rowadvision_auth", JSON.stringify({
-        email: sessionCode.email,
-        role: sessionCode.role,
-        verifiedAt: Date.now()
-      }));
+    document.getElementById("directOwnerBtn").addEventListener("click", () => {
+      const email = (emailInput.value.trim() || OWNER_EMAIL).toLowerCase();
+      if (email !== OWNER_EMAIL) {
+        return setStatus("الدخول المباشر مخصص لبريد المالك adhari133@gmail.com فقط.");
+      }
+      openApp(email);
+    });
 
-      showMsg(`تم التحقق بنجاح (${sessionCode.role}).`);
+    document.getElementById("logoutBtn").addEventListener("click", () => {
+      pending = null;
+      otpInput.value = "";
+      otpArea.classList.remove("show");
+      goGate();
     });
   </script>
 </body>
