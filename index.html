@@ -25,10 +25,10 @@
       color: var(--text);
     }
 
-    /* 1. شاشة البداية الحمراء */
+    /* 1. شاشة البداية */
     #splash {
       min-height: 100vh;
-      background: linear-gradient(160deg, var(--red-dark), var(--red));
+      background: linear-gradient(155deg, var(--red-dark), var(--red));
       color: #fff;
       display: grid;
       place-items: center;
@@ -36,37 +36,28 @@
       padding: 24px;
       cursor: pointer;
     }
-    .splash-inner {
-      max-width: 520px;
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 14px;
-    }
+    .splash-inner { max-width: 520px; display: flex; flex-direction: column; align-items: center; gap: 14px; }
     .logo-ring {
-      width: 92px; height: 92px; border-radius: 24px;
+      width: 96px; height: 96px; border-radius: 26px;
       border: 2px solid rgba(255,255,255,0.85);
       background: rgba(255,255,255,0.12);
       display: grid; place-items: center;
     }
-    #splash h1 { margin: 0; font-size: 2.6rem; color: #fff; }
-    #splash p  { margin: 0; font-size: 1.25rem; color: #fff; font-weight: 600; }
-    .enter-pill {
-      margin-top: 10px; padding: 12px 28px; border-radius: 999px;
-      background: #fff; color: var(--red-dark); font-weight: 800;
-    }
+    #splash h1 { margin: 0; font-size: 2.7rem; color: #fff; }
+    #splash p { margin: 0; font-size: 1.25rem; color: #fff; font-weight: 600; }
+    .enter-pill { margin-top: 10px; padding: 12px 30px; border-radius: 999px; background: #fff; color: var(--red-dark); font-weight: 800; }
 
     /* 2. بوابة الدخول */
     #gate { display: none; min-height: 100vh; place-items: center; padding: 20px; }
     #gate.show { display: grid; }
     .gate-card {
-      width: 100%; max-width: 520px; background: var(--card);
+      width: 100%; max-width: 540px; background: var(--card);
       border: 1px solid var(--border); border-radius: 16px; padding: 24px;
       box-shadow: 0 12px 28px rgba(15,23,42,0.08);
     }
 
     /* 3. النظام */
-    #app { display: none; max-width: 1220px; margin: 18px auto; padding: 0 14px 40px; }
+    #app { display: none; max-width: 1240px; margin: 18px auto; padding: 0 14px 42px; }
     #app.show { display: block; }
     .app-bar {
       background: var(--red); color: #fff; padding: 16px 20px; border-radius: 14px;
@@ -87,16 +78,17 @@
     }
     .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 12px; }
     .grid-3 { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
-    label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; color: var(--text); }
+    label { display: block; font-weight: 700; font-size: 0.9rem; margin-bottom: 6px; }
     input, select, textarea {
       width: 100%; padding: 10px 12px; border: 1px solid var(--border);
       border-radius: 10px; font-size: 0.95rem; background: #fff; color: var(--text);
     }
+    input[type="range"] { padding: 0; accent-color: var(--red); }
     input[type="file"] { padding: 8px; background: #f8fafc; }
-    textarea { min-height: 84px; resize: vertical; }
+    textarea { min-height: 82px; resize: vertical; }
     .btn {
       padding: 10px 16px; border: 0; border-radius: 10px; background: var(--red);
-      color: #fff; font-weight: 800; cursor: pointer;
+      color: #fff; font-weight: 800; cursor: pointer; text-decoration: none; display: inline-block;
     }
     .btn-full { width: 100%; margin-bottom: 8px; }
     .btn-dark { background: #0f172a; }
@@ -113,18 +105,17 @@
     table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
     th, td { border: 1px solid var(--border); padding: 9px; text-align: right; vertical-align: top; }
     th { background: #f1f5f9; }
-    .heatmap {
-      position: relative; border-radius: 12px; overflow: hidden; border: 1px solid var(--border);
-      background: #0f172a; min-height: 220px; display: grid; place-items: center;
+    .canvas-wrap {
+      border: 1px solid var(--border); border-radius: 12px; background: #0b1120;
+      padding: 10px; display: grid; place-items: center; overflow: hidden;
     }
-    .heatmap img { max-width: 100%; max-height: 320px; display: block; }
-    .heatmap.overlay::after {
-      content: ""; position: absolute; inset: 0;
-      background: radial-gradient(circle at 58% 46%, rgba(239,68,68,0.58), rgba(245,158,11,0.34) 38%, transparent 68%);
-      pointer-events: none;
-    }
+    canvas#heatmapCanvas { width: 100%; max-width: 780px; height: auto; border-radius: 8px; cursor: crosshair; display: block; }
     .pill { display: inline-block; padding: 3px 9px; border-radius: 999px; font-size: 0.8rem; font-weight: 700; background: var(--red-soft); color: var(--red-dark); }
     .alert-box { padding: 10px 12px; border-radius: 10px; background: #fff7ed; border: 1px solid #fb923c; color: #9a3412; margin-bottom: 8px; }
+    .report-box {
+      margin-top: 12px; padding: 14px; border-radius: 12px;
+      border: 1px solid var(--border); background: #f8fafc; line-height: 1.85;
+    }
   </style>
 </head>
 <body>
@@ -133,7 +124,7 @@
   <section id="splash" role="button" tabindex="0">
     <div class="splash-inner">
       <div class="logo-ring" aria-hidden="true">
-        <svg width="48" height="48" viewBox="0 0 48 48" fill="none">
+        <svg width="52" height="52" viewBox="0 0 48 48" fill="none">
           <path d="M24 8V40M8 24H40" stroke="#fff" stroke-width="4.5" stroke-linecap="round"/>
           <circle cx="24" cy="24" r="18" stroke="#fff" stroke-width="2.5" stroke-dasharray="5 5"/>
         </svg>
@@ -246,21 +237,22 @@
     <!-- الأخصائي / الفني -->
     <section id="panel-specialist" class="panel">
       <div class="card">
-        <h3 style="margin:0 0 12px;">إرفاق صورة الأشعة، فحص الجودة، الخريطة الحرارية، وتقرير التشخيص</h3>
+        <h3 style="margin:0 0 12px;">إرفاق صورة الأشعة، الخريطة الحرارية عالية الجودة، وتقرير التشخيص</h3>
         <div class="grid-3">
           <div><label for="spcScanSelect">اختيار ملف موجود</label><select id="spcScanSelect"></select></div>
           <div><label for="spcDoctorSelect">إرسال إلى الطبيب</label><select id="spcDoctorSelect"></select></div>
           <div>
             <label for="spcStatusSelect">حالة السلامة / الخلل المتوقع</label>
             <select id="spcStatusSelect">
-              <option value="سليم (Normal)">سليم (Normal)</option>
-              <option value="التهاب محتمل">التهاب محتمل</option>
-              <option value="إصابة / كدمة">إصابة / كدمة</option>
-              <option value="كسر محتمل">كسر محتمل</option>
-              <option value="حالة مرضية تستدعي مراجعة الطبيب">حالة مرضية تستدعي مراجعة الطبيب</option>
+              <option value="normal">سليم (Normal)</option>
+              <option value="inflammation">التهاب محتمل</option>
+              <option value="injury">إصابة / كدمة</option>
+              <option value="fracture">كسر محتمل</option>
+              <option value="review">حالة مرضية تستدعي مراجعة الطبيب</option>
             </select>
           </div>
         </div>
+
         <div class="grid-3" style="margin-top:10px;">
           <div><label for="spcPatFile">رقم الملف</label><input id="spcPatFile" type="text" placeholder="PAT-1002" /></div>
           <div><label for="spcPatName">اسم المراجع</label><input id="spcPatName" type="text" placeholder="نورة أحمد" /></div>
@@ -269,18 +261,43 @@
           <div><label for="spcPatNationality">الجنسية</label><input id="spcPatNationality" type="text" placeholder="سعودي" /></div>
           <div><label for="spcUploadFile">إرفاق صورة الأشعة</label><input id="spcUploadFile" type="file" accept="image/*" /></div>
         </div>
+
         <div class="grid-2" style="margin-top:10px;">
           <div><label for="spcRegionInput">المنطقة المتوقعة للخلل</label><input id="spcRegionInput" type="text" /></div>
           <div><label for="spcQualityInput">تقرير فحص الجودة</label><input id="spcQualityInput" type="text" /></div>
         </div>
         <div style="margin-top:10px;"><label for="spcDiagInput">تقرير التشخيص</label><textarea id="spcDiagInput"></textarea></div>
         <div style="margin-top:10px;"><label for="spcNotesInput">ملاحظات الأخصائي (الجودة والتشخيص)</label><textarea id="spcNotesInput"></textarea></div>
+
+        <div class="grid-3" style="margin-top:12px;background:#f8fafc;padding:12px;border-radius:12px;border:1px solid var(--border);">
+          <div>
+            <label for="hmIntensity">شدة الخريطة الحرارية: <span id="hmIntensityVal">65%</span></label>
+            <input id="hmIntensity" type="range" min="10" max="100" value="65" />
+          </div>
+          <div>
+            <label for="hmRadius">نطاق التركيز: <span id="hmRadiusVal">18%</span></label>
+            <input id="hmRadius" type="range" min="8" max="40" value="18" />
+          </div>
+          <div>
+            <label for="hmMode">نمط العرض</label>
+            <select id="hmMode">
+              <option value="heatmap">خريطة حرارية مدمجة (Jet/Turbo)</option>
+              <option value="original">الصورة الأصلية فقط</option>
+              <option value="split">مقارنة جنباً إلى جنب</option>
+            </select>
+          </div>
+        </div>
+
         <div style="margin-top:10px;display:flex;gap:8px;flex-wrap:wrap;">
-          <button id="toggleHeatmapBtn" class="btn btn-dark" type="button">تبديل الخريطة الحرارية</button>
           <button id="saveSpecialistReportBtn" class="btn" type="button">تحديث الملف وإرسال للطبيب</button>
           <button id="createSpecialistArchiveBtn" class="btn btn-dark" type="button">حفظ كأشعة جديدة في الأرشيف</button>
+          <a id="downloadHeatmapBtn" class="btn btn-light" download="rowadvision-heatmap.png">تحميل الخريطة الحرارية</a>
         </div>
-        <div id="spcHeatmap" class="heatmap" style="margin-top:12px;"></div>
+
+        <div class="canvas-wrap" style="margin-top:12px;">
+          <canvas id="heatmapCanvas" width="900" height="520"></canvas>
+        </div>
+        <small style="color:var(--muted);display:block;margin-top:6px;">انقري على الصورة لتحديد مركز الخريطة الحرارية بدقة.</small>
       </div>
     </section>
 
@@ -337,24 +354,79 @@
     <section class="card">
       <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:10px;">
         <h3 style="margin:0;">التقرير بـ 6 لغات + القراءة الصوتية</h3>
-        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+        <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
           <select id="langSelect" style="width:auto;">
-            <option value="ar">العربية</option><option value="en">English</option><option value="fr">Français</option>
-            <option value="af">Afrikaans</option><option value="tl">Filipino / Tagalog</option><option value="ur">اردو</option>
+            <option value="ar">العربية</option>
+            <option value="en">English</option>
+            <option value="fr">Français</option>
+            <option value="af">Afrikaans</option>
+            <option value="tl">Filipino / Tagalog</option>
+            <option value="ur">اردو / Pakistani</option>
           </select>
-          <button id="speakBtn" class="btn btn-dark btn-sm" type="button">قراءة صوتية</button>
+          <button id="speakBtn" class="btn btn-dark btn-sm" type="button">قراءة صوتية باللغة المختارة</button>
           <button id="stopSpeakBtn" class="btn btn-light btn-sm" type="button">إيقاف</button>
         </div>
       </div>
-      <div id="multiLangReport" style="margin-top:10px;line-height:1.8;"></div>
+      <div id="voiceStatus" style="margin-top:8px;font-size:0.85rem;color:var(--muted);"></div>
+      <div id="multiLangReport" class="report-box"></div>
     </section>
   </main>
 
   <script>
     const EMAILJS = { serviceId: "service_4xahf6v", templateId: "template_v8qkmyi", publicKey: "Xv8iY-AKXbW0XdxRK" };
     const OWNER_EMAIL = "adhari133@gmail.com";
-    const DB_KEY = "rowadvision_db_v3";
-    const LANG_META = { ar:{voice:"ar-SA",dir:"rtl"}, en:{voice:"en-US",dir:"ltr"}, fr:{voice:"fr-FR",dir:"ltr"}, af:{voice:"af-ZA",dir:"ltr"}, tl:{voice:"fil-PH",dir:"ltr"}, ur:{voice:"ur-PK",dir:"rtl"} };
+    const DB_KEY = "rowadvision_db_v4";
+
+    const LANGS = {
+      ar: {
+        dir: "rtl", locales: ["ar-SA", "ar"], label: "العربية",
+        title: "تقرير الأشعة", code: "الرقم التسلسلي", file: "رقم الملف",
+        status: "الحالة", region: "المنطقة المتوقعة", notes: "التشخيص والملاحظات",
+        needDoc: "يُنصح بمراجعة الطبيب المختص لتأكيد النتيجة.",
+        okDoc: "النتيجة الأولية مطمئنة ولا تستدعي قلقاً.",
+        statuses: { normal: "سليم", inflammation: "التهاب محتمل", injury: "إصابة / كدمة", fracture: "كسر محتمل", review: "تستدعي مراجعة الطبيب" }
+      },
+      en: {
+        dir: "ltr", locales: ["en-US", "en-GB", "en"], label: "English",
+        title: "Radiology Report", code: "Serial No.", file: "File No.",
+        status: "Status", region: "Suspected Region", notes: "Diagnosis & Notes",
+        needDoc: "Consult a physician to confirm the finding.",
+        okDoc: "Preliminary result appears reassuring.",
+        statuses: { normal: "Normal", inflammation: "Possible inflammation", injury: "Injury / bruise", fracture: "Possible fracture", review: "Requires physician review" }
+      },
+      fr: {
+        dir: "ltr", locales: ["fr-FR", "fr"], label: "Français",
+        title: "Rapport d'imagerie", code: "N° série", file: "N° dossier",
+        status: "État", region: "Zone suspectée", notes: "Diagnostic et notes",
+        needDoc: "Consultez un médecin pour confirmation.",
+        okDoc: "Résultat préliminaire rassurant.",
+        statuses: { normal: "Normal", inflammation: "Inflammation possible", injury: "Blessure / ecchymose", fracture: "Fracture possible", review: "Avis médical requis" }
+      },
+      af: {
+        dir: "ltr", locales: ["af-ZA", "af"], label: "Afrikaans",
+        title: "Radiologieverslag", code: "Reeksnommer", file: "Lêernommer",
+        status: "Status", region: "Geraamde gebied", notes: "Diagnose en notas",
+        needDoc: "Raadpleeg 'n dokter vir bevestiging.",
+        okDoc: "Voorlopige resultaat lyk gerusstellend.",
+        statuses: { normal: "Normaal", inflammation: "Moontlike inflammasie", injury: "Besering / kneusing", fracture: "Moontlike fraktuur", review: "Doktersevaluering nodig" }
+      },
+      tl: {
+        dir: "ltr", locales: ["fil-PH", "tl-PH", "fil", "tl"], label: "Filipino",
+        title: "Ulat sa Radiology", code: "Serial No.", file: "File No.",
+        status: "Kalagayan", region: "Rehiyon", notes: "Diagnosis at mga tala",
+        needDoc: "Kumonsulta sa doktor upang makumpirma.",
+        okDoc: "Mukhang normal ang paunang resulta.",
+        statuses: { normal: "Normal", inflammation: "Posibleng pamamaga", injury: "Pinsala / pasa", fracture: "Posibleng bali", review: "Kailangan ng pagsusuri ng doktor" }
+      },
+      ur: {
+        dir: "rtl", locales: ["ur-PK", "ur"], label: "اردو",
+        title: "ریڈیولوجی رپورٹ", code: "سیریل نمبر", file: "فائل نمبر",
+        status: "حالت", region: "متوقع حصہ", notes: "تشخیص اور نوٹس",
+        needDoc: "تصدیق کے لیے ڈاکٹر سے رجوع کریں۔",
+        okDoc: "ابتدائی نتیجہ تسلی بخش ہے۔",
+        statuses: { normal: "نارمل", inflammation: "ممکنہ سوزش", injury: "چوٹ / خراش", fracture: "ممکنہ فریکچر", review: "ڈاکٹر سے رجوع کریں" }
+      }
+    };
 
     function defaultDB() {
       return {
@@ -364,125 +436,323 @@
           { id:"TCH-301", name:"فهد السبيعي", role:"Technician", email:"tch1@rowadvision.sa", phone:"0500000301", notes:"فني أشعة" }
         ],
         scans: [
-          { serial:"RAD-5001", patientFile:"PAT-1001", patientName:"سالم الدوسري", nationalId:"1044556677", phone:"0551234567", nationality:"سعودي", image:"", quality:"جودة جيدة", region:"الصدر", status:"التهاب محتمل", diagnosis:"تغيرات أولية تحتاج مراجعة الطبيب.", specialistNotes:"", doctorId:"DOC-101", doctorSignature:"", doctorNotes:"", patientRequest:"pending_choice", smsNotification:"بانتظار الاعتماد" }
+          {
+            serial:"RAD-5001", patientFile:"PAT-1001", patientName:"سالم الدوسري", nationalId:"1044556677",
+            phone:"0551234567", nationality:"سعودي", image:"", quality:"جودة جيدة",
+            region:"الصدر — الجهة اليمنى", status:"inflammation",
+            diagnosis:"تغيرات أولية تحتاج مراجعة الطبيب.", specialistNotes:"",
+            doctorId:"DOC-101", doctorSignature:"", doctorNotes:"",
+            patientRequest:"pending_choice", smsNotification:"بانتظار الاعتماد",
+            hmX: 0.62, hmY: 0.48
+          }
         ]
       };
     }
     function loadDB() { try { return JSON.parse(localStorage.getItem(DB_KEY)) || defaultDB(); } catch { return defaultDB(); } }
     function saveDB(db) { localStorage.setItem(DB_KEY, JSON.stringify(db)); }
 
-    let pending=null, session=null, spcUploadedImage="", heatmapEnabled=false, activeSerial="RAD-5001";
-    function setStatus(msg, ok=false){ gateStatus.textContent=msg; gateStatus.className="status show"+(ok?" ok":""); }
-    function goGate(){ splash.style.display="none"; app.classList.remove("show"); gate.classList.add("show"); }
+    let pending = null, session = null, spcUploadedImage = "", activeSerial = "RAD-5001";
+    let baseImgObj = new Image();
+    let currentHmX = 0.62, currentHmY = 0.48;
+
+    function setStatus(msg, ok=false) { gateStatus.textContent = msg; gateStatus.className = "status show" + (ok ? " ok" : ""); }
+    function goGate() { splash.style.display = "none"; app.classList.remove("show"); gate.classList.add("show"); }
 
     splash.addEventListener("click", goGate);
-    backSplashBtn.addEventListener("click", () => { gate.classList.remove("show"); splash.style.display="grid"; });
+    backSplashBtn.addEventListener("click", () => { gate.classList.remove("show"); splash.style.display = "grid"; });
+
     document.querySelectorAll("[data-gate]").forEach(b => b.addEventListener("click", () => {
       document.querySelectorAll("[data-gate]").forEach(x => x.classList.remove("active")); b.classList.add("active");
-      gateStaffBox.style.display = b.dataset.gate==="staff" ? "block":"none";
-      gatePatientBox.style.display = b.dataset.gate==="patient" ? "block":"none";
+      gateStaffBox.style.display = b.dataset.gate === "staff" ? "block" : "none";
+      gatePatientBox.style.display = b.dataset.gate === "patient" ? "block" : "none";
     }));
 
     sendCodeBtn.addEventListener("click", async () => {
       const email = emailInput.value.trim().toLowerCase();
       if (!email.includes("@")) return setStatus("أدخلي بريداً صحيحاً.");
-      const db = loadDB(), m = db.staff.find(s => s.email.toLowerCase()===email), isOwner = email===OWNER_EMAIL;
-      const code = String(Math.floor(100000+Math.random()*900000));
-      pending = { email, role:isOwner?"owner":(m?.role||"guest"), name:isOwner?"عذاري خالد الحارثي":(m?.name||email), staffId:isOwner?"OWN-001":(m?.id||"GST-000"), code, expires:Date.now()+600000 };
+      const db = loadDB(), m = db.staff.find(s => s.email.toLowerCase() === email), isOwner = email === OWNER_EMAIL;
+      const code = String(Math.floor(100000 + Math.random() * 900000));
+      pending = { email, role: isOwner ? "owner" : (m?.role || "guest"), name: isOwner ? "عذاري خالد الحارثي" : (m?.name || email), staffId: isOwner ? "OWN-001" : (m?.id || "GST-000"), code, expires: Date.now() + 600000 };
       otpArea.classList.add("show");
       try {
-        const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", { method:"POST", headers:{"Content-Type":"application/json"}, body:JSON.stringify({ service_id:EMAILJS.serviceId, template_id:EMAILJS.templateId, user_id:EMAILJS.publicKey, template_params:{ to_email:email, staff_name:pending.name, role:pending.role, staff_id:pending.staffId, access_code:code, portal_url:location.href } }) });
+        const res = await fetch("https://api.emailjs.com/api/v1.0/email/send", {
+          method: "POST", headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ service_id: EMAILJS.serviceId, template_id: EMAILJS.templateId, user_id: EMAILJS.publicKey, template_params: { to_email: email, staff_name: pending.name, role: pending.role, staff_id: pending.staffId, access_code: code, portal_url: location.href } })
+        });
         setStatus(res.ok ? `تم إرسال الكود إلى ${email}.` : `تعذر الإرسال (${res.status}).`, res.ok);
       } catch { setStatus("تعذر الاتصال بالبريد."); }
     });
 
     verifyBtn.addEventListener("click", () => {
-      if (!pending || Date.now()>pending.expires || otpInput.value.trim()!==pending.code) return setStatus("الكود غير صحيح أو منتهي.");
-      openApp({ mode:"staff", role:pending.role, name:pending.name, email:pending.email, staffId:pending.staffId });
+      if (!pending || Date.now() > pending.expires || otpInput.value.trim() !== pending.code) return setStatus("الكود غير صحيح أو منتهي.");
+      openApp({ mode: "staff", role: pending.role, name: pending.name, email: pending.email, staffId: pending.staffId });
     });
     staffIdBtn.addEventListener("click", () => {
-      const m = loadDB().staff.find(s => s.id.toUpperCase()===staffIdLoginInput.value.trim().toUpperCase());
+      const m = loadDB().staff.find(s => s.id.toUpperCase() === staffIdLoginInput.value.trim().toUpperCase());
       if (!m) return setStatus("الرقم التعريفي غير مسجل.");
-      openApp({ mode:"staff", role:m.role, name:m.name, email:m.email, staffId:m.id });
+      openApp({ mode: "staff", role: m.role, name: m.name, email: m.email, staffId: m.id });
     });
     directOwnerBtn.addEventListener("click", () => {
-      const email = (emailInput.value.trim()||OWNER_EMAIL).toLowerCase();
-      if (email!==OWNER_EMAIL) return setStatus("للمالك فقط.");
-      openApp({ mode:"staff", role:"owner", name:"عذاري خالد الحارثي", email, staffId:"OWN-001" });
+      const email = (emailInput.value.trim() || OWNER_EMAIL).toLowerCase();
+      if (email !== OWNER_EMAIL) return setStatus("للمالك فقط.");
+      openApp({ mode: "staff", role: "owner", name: "عذاري خالد الحارثي", email, staffId: "OWN-001" });
     });
     patientLookupBtn.addEventListener("click", () => {
       const q = patientLookupInput.value.trim().toUpperCase();
-      const s = loadDB().scans.find(x => x.patientFile.toUpperCase()===q || x.serial.toUpperCase()===q);
+      const s = loadDB().scans.find(x => x.patientFile.toUpperCase() === q || x.serial.toUpperCase() === q);
       if (!s) return setStatus("لم يُعثر على ملف.");
       activeSerial = s.serial;
-      openApp({ mode:"patient", role:"patient", name:s.patientName, file:s.patientFile, serial:s.serial });
+      openApp({ mode: "patient", role: "patient", name: s.patientName, file: s.patientFile, serial: s.serial });
     });
 
     function openApp(sess) {
-      session=sess; gate.classList.remove("show"); app.classList.add("show");
-      sessionText.textContent = sess.mode==="patient" ? `مراجع: ${sess.name} | ${sess.file} | ${sess.serial}` : `${sess.name} | ${sess.role} | ${sess.staffId}`;
-      const tabs = sess.role==="owner" ? [["owner","المالك"],["specialist","الأخصائي / الفني"],["doctor","الطبيب"],["patient","المراجع"],["archive","الأرشيف"]]
-        : sess.role==="Physician" ? [["doctor","الطبيب"],["archive","الأرشيف"]]
-        : (sess.role==="Specialist"||sess.role==="Technician") ? [["specialist","الأخصائي / الفني"],["archive","الأرشيف"]] : [["patient","المراجع"]];
-      tabsBar.innerHTML="";
-      tabs.forEach(([k,l],i)=>{ const b=document.createElement("button"); b.type="button"; b.className="tab-btn"+(i===0?" active":""); b.textContent=l; b.onclick=()=>switchTab(k,l); tabsBar.appendChild(b); });
+      session = sess; gate.classList.remove("show"); app.classList.add("show");
+      sessionText.textContent = sess.mode === "patient" ? `مراجع: ${sess.name} | ${sess.file} | ${sess.serial}` : `${sess.name} | ${sess.role} | ${sess.staffId}`;
+      const tabs = sess.role === "owner" ? [["owner","المالك"],["specialist","الأخصائي / الفني"],["doctor","الطبيب"],["patient","المراجع"],["archive","الأرشيف"]]
+        : sess.role === "Physician" ? [["doctor","الطبيب"],["archive","الأرشيف"]]
+        : (sess.role === "Specialist" || sess.role === "Technician") ? [["specialist","الأخصائي / الفني"],["archive","الأرشيف"]] : [["patient","المراجع"]];
+      tabsBar.innerHTML = "";
+      tabs.forEach(([k,l],i) => { const b = document.createElement("button"); b.type = "button"; b.className = "tab-btn" + (i===0?" active":""); b.textContent = l; b.onclick = () => switchTab(k,l); tabsBar.appendChild(b); });
       refreshAll(); switchTab(tabs[0][0], tabs[0][1]);
     }
-    function switchTab(k,l){ document.querySelectorAll(".panel").forEach(p=>p.classList.remove("show")); document.getElementById("panel-"+k)?.classList.add("show"); document.querySelectorAll("#tabsBar .tab-btn").forEach(b=>b.classList.toggle("active",b.textContent===l)); }
+    function switchTab(k,l) { document.querySelectorAll(".panel").forEach(p => p.classList.remove("show")); document.getElementById("panel-"+k)?.classList.add("show"); document.querySelectorAll("#tabsBar .tab-btn").forEach(b => b.classList.toggle("active", b.textContent === l)); }
+
+    /* رسم خريطة حرارية متدرجة وعالية الوضوح على Canvas */
+    function buildColorLUT() {
+      const lut = new Uint8ClampedArray(256 * 4);
+      const stops = [
+        [0, 10, 25, 110],
+        [64, 0, 195, 255],
+        [128, 80, 235, 120],
+        [190, 255, 210, 0],
+        [255, 239, 35, 35]
+      ];
+      for (let i = 0; i < 256; i++) {
+        let a = stops[0], b = stops[stops.length - 1];
+        for (let s = 0; s < stops.length - 1; s++) {
+          if (i >= stops[s][0] && i <= stops[s+1][0]) { a = stops[s]; b = stops[s+1]; break; }
+        }
+        const t = (i - a[0]) / Math.max(1, b[0] - a[0]);
+        lut[i*4]   = Math.round(a[1] + (b[1] - a[1]) * t);
+        lut[i*4+1] = Math.round(a[2] + (b[2] - a[2]) * t);
+        lut[i*4+2] = Math.round(a[3] + (b[3] - a[3]) * t);
+        lut[i*4+3] = i < 18 ? 0 : Math.min(220, Math.round((i / 255) * 235));
+      }
+      return lut;
+    }
+    const HEAT_LUT = buildColorLUT();
+
+    function drawHeatmapCanvas(src) {
+      const canvas = document.getElementById("heatmapCanvas");
+      const ctx = canvas.getContext("2d");
+      const W = canvas.width, H = canvas.height;
+      ctx.clearRect(0, 0, W, H);
+      ctx.fillStyle = "#0b1120";
+      ctx.fillRect(0, 0, W, H);
+
+      const mode = hmMode.value;
+      const intensity = Number(hmIntensity.value) / 100;
+      const radiusPct = Number(hmRadius.value) / 100;
+      hmIntensityVal.textContent = hmIntensity.value + "%";
+      hmRadiusVal.textContent = hmRadius.value + "%";
+
+      const renderBase = (targetCtx, x, y, w, h) => {
+        if (src && baseImgObj.complete && baseImgObj.naturalWidth) {
+          const ratio = Math.min(w / baseImgObj.naturalWidth, h / baseImgObj.naturalHeight);
+          const dw = baseImgObj.naturalWidth * ratio, dh = baseImgObj.naturalHeight * ratio;
+          const dx = x + (w - dw) / 2, dy = y + (h - dh) / 2;
+          targetCtx.drawImage(baseImgObj, dx, dy, dw, dh);
+          return { dx, dy, dw, dh };
+        }
+        targetCtx.fillStyle = "#1e293b";
+        targetCtx.fillRect(x, y, w, h);
+        targetCtx.fillStyle = "#cbd5e1";
+        targetCtx.font = "bold 20px sans-serif";
+        targetCtx.textAlign = "center";
+        targetCtx.fillText("أرفقي صورة أشعة لعرض الخريطة الحرارية", x + w/2, y + h/2);
+        return null;
+      };
+
+      const renderHeatLayer = (rect) => {
+        if (!rect || mode === "original") return;
+        const off = document.createElement("canvas");
+        off.width = Math.max(1, Math.round(rect.dw));
+        off.height = Math.max(1, Math.round(rect.dh));
+        const octx = off.getContext("2d");
+
+        const cx = off.width * currentHmX, cy = off.height * currentHmY;
+        const r = Math.min(off.width, off.height) * radiusPct;
+        const grad = octx.createRadialGradient(cx, cy, r * 0.08, cx, cy, r * 2.1);
+        grad.addColorStop(0, `rgba(255,255,255,${intensity})`);
+        grad.addColorStop(0.5, `rgba(255,255,255,${intensity * 0.55})`);
+        grad.addColorStop(1, "rgba(255,255,255,0)");
+        octx.fillStyle = grad;
+        octx.fillRect(0, 0, off.width, off.height);
+
+        const imgData = octx.getImageData(0, 0, off.width, off.height);
+        const d = imgData.data;
+        for (let i = 0; i < d.length; i += 4) {
+          const v = Math.min(255, d[i + 3]);
+          d[i]     = HEAT_LUT[v * 4];
+          d[i + 1] = HEAT_LUT[v * 4 + 1];
+          d[i + 2] = HEAT_LUT[v * 4 + 2];
+          d[i + 3] = Math.round(HEAT_LUT[v * 4 + 3] * 0.72);
+        }
+        octx.putImageData(imgData, 0, 0);
+        ctx.drawImage(off, rect.dx, rect.dy);
+      };
+
+      if (mode === "split") {
+        const half = W / 2;
+        const r1 = renderBase(ctx, 0, 0, half - 4, H);
+        const r2 = renderBase(ctx, half + 4, 0, half - 4, H);
+        if (r2) {
+          const off = document.createElement("canvas");
+          off.width = Math.round(r2.dw); off.height = Math.round(r2.dh);
+          const octx = off.getContext("2d");
+          const cx = off.width * currentHmX, cy = off.height * currentHmY, rad = Math.min(off.width, off.height) * radiusPct;
+          const g = octx.createRadialGradient(cx, cy, rad*0.08, cx, cy, rad*2.1);
+          g.addColorStop(0, `rgba(255,255,255,${intensity})`); g.addColorStop(1, "rgba(255,255,255,0)");
+          octx.fillStyle = g; octx.fillRect(0, 0, off.width, off.height);
+          const id = octx.getImageData(0, 0, off.width, off.height);
+          for (let i = 0; i < id.data.length; i += 4) {
+            const v = Math.min(255, id.data[i+3]);
+            id.data[i]=HEAT_LUT[v*4]; id.data[i+1]=HEAT_LUT[v*4+1]; id.data[i+2]=HEAT_LUT[v*4+2]; id.data[i+3]=Math.round(HEAT_LUT[v*4+3]*0.72);
+          }
+          octx.putImageData(id, 0, 0);
+          ctx.drawImage(off, r2.dx, r2.dy);
+        }
+        void r1;
+      } else {
+        const rect = renderBase(ctx, 0, 0, W, H);
+        renderHeatLayer(rect);
+      }
+      downloadHeatmapBtn.href = canvas.toDataURL("image/png");
+    }
+
+    function setCanvasSource(src) {
+      if (!src) { baseImgObj = new Image(); drawHeatmapCanvas(""); return; }
+      baseImgObj = new Image();
+      baseImgObj.onload = () => drawHeatmapCanvas(src);
+      baseImgObj.src = src;
+    }
+
+    heatmapCanvas.addEventListener("click", e => {
+      const rect = heatmapCanvas.getBoundingClientRect();
+      currentHmX = Math.max(0.05, Math.min(0.95, (e.clientX - rect.left) / rect.width));
+      currentHmY = Math.max(0.05, Math.min(0.95, (e.clientY - rect.top) / rect.height));
+      const db = loadDB(), s = db.scans.find(x => x.serial === activeSerial);
+      if (s) { s.hmX = currentHmX; s.hmY = currentHmY; saveDB(db); }
+      drawHeatmapCanvas(spcUploadedImage || s?.image || "");
+    });
+
+    [hmIntensity, hmRadius, hmMode].forEach(el => el.addEventListener("input", () => {
+      const s = loadDB().scans.find(x => x.serial === activeSerial);
+      drawHeatmapCanvas(spcUploadedImage || s?.image || "");
+    }));
 
     spcUploadFile.addEventListener("change", e => {
       const f = e.target.files?.[0]; if (!f) return;
-      const r = new FileReader(); r.onload = () => { spcUploadedImage = r.result; renderHeatmap(spcUploadedImage); }; r.readAsDataURL(f);
+      const r = new FileReader(); r.onload = () => { spcUploadedImage = r.result; setCanvasSource(spcUploadedImage); }; r.readAsDataURL(f);
     });
-    function renderHeatmap(src){
-      spcHeatmap.className = "heatmap"+(heatmapEnabled?" overlay":"");
-      spcHeatmap.innerHTML = src ? `<img src="${src}" alt="أشعة" />` : `<span style="color:#cbd5e1;">لا توجد صورة مرفقة</span>`;
+
+    /* ترجمة ونطق صوتي حسب اللغة المختارة */
+    function pickVoice(locales) {
+      const voices = speechSynthesis.getVoices ? speechSynthesis.getVoices() : [];
+      for (const loc of locales) {
+        const exact = voices.find(v => v.lang.toLowerCase() === loc.toLowerCase());
+        if (exact) return exact;
+      }
+      for (const loc of locales) {
+        const prefix = loc.split("-")[0].toLowerCase();
+        const partial = voices.find(v => v.lang.toLowerCase().startsWith(prefix));
+        if (partial) return partial;
+      }
+      return null;
     }
 
-    function refreshAll(){
-      const db = loadDB();
-      staffTableBody.innerHTML = db.staff.map(s=>`<tr><td><strong>${s.id}</strong></td><td>${s.name}</td><td>${s.role}</td><td>${s.email}</td><td>${s.phone}</td><td>${s.notes||"-"}</td><td><button class="btn btn-light btn-sm" onclick="editStaff('${s.id}')">تعديل</button> <button class="btn btn-sm" onclick="deleteStaff('${s.id}')">حذف</button></td></tr>`).join("");
-      const scanOpts = db.scans.map(s=>`<option value="${s.serial}">${s.serial} — ${s.patientName} (${s.patientFile})</option>`).join("");
-      spcScanSelect.innerHTML=scanOpts; docScanSelect.innerHTML=scanOpts; spcScanSelect.value=activeSerial; docScanSelect.value=activeSerial;
-      const docs = db.staff.filter(s=>s.role==="Physician");
-      const docOpts = docs.map(d=>`<option value="${d.id}">${d.name} (${d.id})</option>`).join("");
-      spcDoctorSelect.innerHTML=docOpts; patientPickDoctor.innerHTML=docOpts;
-
-      const s = db.scans.find(x=>x.serial===activeSerial) || db.scans[0];
+    function renderLang(s) {
       if (!s) return;
+      const lang = langSelect.value || "ar";
+      const cfg = LANGS[lang] || LANGS.ar;
+      const statusText = cfg.statuses[s.status] || s.status;
+      const advice = s.status === "normal" ? cfg.okDoc : cfg.needDoc;
+      const notes = (s.doctorNotes || s.specialistNotes || s.diagnosis || "").trim();
+
+      multiLangReport.dir = cfg.dir;
+      multiLangReport.innerHTML = `
+        <div><strong>${cfg.title} (${cfg.label})</strong></div>
+        <div><strong>${cfg.code}:</strong> ${s.serial} | <strong>${cfg.file}:</strong> ${s.patientFile}</div>
+        <div><strong>${cfg.status}:</strong> ${statusText}</div>
+        <div><strong>${cfg.region}:</strong> ${s.region || "-"}</div>
+        <div>${advice}</div>
+        ${notes ? `<div style="margin-top:6px;"><strong>${cfg.notes}:</strong> ${notes}</div>` : ""}
+      `;
+      const v = pickVoice(cfg.locales);
+      voiceStatus.textContent = v ? `الصوت المتاح: ${v.name} (${v.lang})` : `تنبيه: لا يوجد صوت مثبت لـ (${cfg.locales[0]}) على هذا الجهاز، سيتم استخدام صوت النظام الافتراضي.`;
+    }
+
+    speakBtn.addEventListener("click", () => {
+      if (!("speechSynthesis" in window)) return alert("المتصفح لا يدعم القراءة الصوتية.");
+      speechSynthesis.cancel();
+      const lang = langSelect.value || "ar";
+      const cfg = LANGS[lang] || LANGS.ar;
+      const text = multiLangReport.innerText.trim();
+      if (!text) return;
+      const u = new SpeechSynthesisUtterance(text);
+      const voice = pickVoice(cfg.locales);
+      if (voice) u.voice = voice;
+      u.lang = voice ? voice.lang : cfg.locales[0];
+      speechSynthesis.speak(u);
+    });
+    stopSpeakBtn.addEventListener("click", () => { if ("speechSynthesis" in window) speechSynthesis.cancel(); });
+    langSelect.addEventListener("change", () => { const s = loadDB().scans.find(x => x.serial === activeSerial) || loadDB().scans[0]; renderLang(s); });
+    if ("speechSynthesis" in window) speechSynthesis.onvoiceschanged = () => { const s = loadDB().scans.find(x => x.serial === activeSerial) || loadDB().scans[0]; renderLang(s); };
+
+    function refreshAll() {
+      const db = loadDB();
+      staffTableBody.innerHTML = db.staff.map(s => `<tr><td><strong>${s.id}</strong></td><td>${s.name}</td><td>${s.role}</td><td>${s.email}</td><td>${s.phone}</td><td>${s.notes||"-"}</td><td><button class="btn btn-light btn-sm" onclick="editStaff('${s.id}')">تعديل</button> <button class="btn btn-sm" onclick="deleteStaff('${s.id}')">حذف</button></td></tr>`).join("");
+      const scanOpts = db.scans.map(s => `<option value="${s.serial}">${s.serial} — ${s.patientName} (${s.patientFile})</option>`).join("");
+      spcScanSelect.innerHTML = scanOpts; docScanSelect.innerHTML = scanOpts; spcScanSelect.value = activeSerial; docScanSelect.value = activeSerial;
+      const docs = db.staff.filter(s => s.role === "Physician");
+      const docOpts = docs.map(d => `<option value="${d.id}">${d.name} (${d.id})</option>`).join("");
+      spcDoctorSelect.innerHTML = docOpts; patientPickDoctor.innerHTML = docOpts;
+
+      const s = db.scans.find(x => x.serial === activeSerial) || db.scans[0];
+      if (!s) return;
+      currentHmX = s.hmX ?? 0.62; currentHmY = s.hmY ?? 0.48;
       spcPatFile.value=s.patientFile; spcPatName.value=s.patientName; spcPatPhone.value=s.phone; spcPatNationalId.value=s.nationalId; spcPatNationality.value=s.nationality;
       spcStatusSelect.value=s.status; spcRegionInput.value=s.region; spcQualityInput.value=s.quality; spcDiagInput.value=s.diagnosis; spcNotesInput.value=s.specialistNotes; spcDoctorSelect.value=s.doctorId||"";
-      renderHeatmap(spcUploadedImage || s.image);
+      setCanvasSource(spcUploadedImage || s.image);
 
-      const alerts = db.scans.filter(x=>x.patientRequest==="requested_doctor"||x.patientRequest==="sent_to_doctor");
-      doctorAlerts.innerHTML = alerts.length ? alerts.map(a=>`<div class="alert-box">تنبيه: <strong>${a.patientName}</strong> (${a.serial}) — <button class="btn btn-sm" onclick="pickScan('${a.serial}')">فتح</button></div>`).join("") : "<div style='color:var(--muted)'>لا توجد تنبيهات.</div>";
+      const alerts = db.scans.filter(x => x.patientRequest === "requested_doctor" || x.patientRequest === "sent_to_doctor");
+      doctorAlerts.innerHTML = alerts.length ? alerts.map(a => `<div class="alert-box">تنبيه: <strong>${a.patientName}</strong> (${a.serial}) — <button class="btn btn-sm" onclick="pickScan('${a.serial}')">فتح</button></div>`).join("") : "<div style='color:var(--muted)'>لا توجد تنبيهات.</div>";
       docCaseDetails.innerHTML = `<div class="card" style="background:#f8fafc"><div><strong>${s.patientName}</strong> | ${s.patientFile} | ${s.serial}</div>${s.image?`<img src="${s.image}" style="max-height:220px;border-radius:10px;margin-top:8px;" />`:""}</div>`;
       docDiagEdit.value=s.diagnosis; docNotesInput.value=s.doctorNotes||""; docSignatureInput.value=s.doctorSignature||"";
       patientViewContent.innerHTML = `<div class="grid-3"><div><strong>الاسم:</strong> ${s.patientName}</div><div><strong>الملف:</strong> ${s.patientFile}</div><div><strong>التسلسل:</strong> ${s.serial}</div><div><strong>الهوية:</strong> ${s.nationalId}</div><div><strong>الجوال:</strong> ${s.phone}</div><div><strong>الجنسية:</strong> ${s.nationality}</div></div><div style="margin-top:8px;"><span class="pill">${s.patientRequest}</span> — ${s.smsNotification}</div>${s.image?`<img src="${s.image}" style="max-height:220px;border-radius:10px;margin-top:8px;" />`:""}`;
-      archiveTableBody.innerHTML = db.scans.map(x=>{ const d=db.staff.find(y=>y.id===x.doctorId); return `<tr><td><strong>${x.serial}</strong></td><td>${x.patientFile}</td><td>${x.patientName}</td><td>${x.image?`<img src="${x.image}" style="width:68px;height:48px;object-fit:cover;border-radius:6px;" />`:"-"}</td><td>${x.status} (${x.region})</td><td>${d?d.name:x.doctorId}</td><td>${x.smsNotification}</td></tr>`; }).join("");
+      archiveTableBody.innerHTML = db.scans.map(x => { const d = db.staff.find(y => y.id === x.doctorId); return `<tr><td><strong>${x.serial}</strong></td><td>${x.patientFile}</td><td>${x.patientName}</td><td>${x.image?`<img src="${x.image}" style="width:68px;height:48px;object-fit:cover;border-radius:6px;" />`:"-"}</td><td>${(LANGS.ar.statuses[x.status]||x.status)} (${x.region})</td><td>${d?d.name:x.doctorId}</td><td>${x.smsNotification}</td></tr>`; }).join("");
       renderLang(s);
     }
 
-    window.pickScan = ser => { activeSerial=ser; refreshAll(); };
-    window.editStaff = id => { const s=loadDB().staff.find(x=>x.id===id); if(!s)return; staffIdInput.value=s.id; staffNameInput.value=s.name; staffEmailInput.value=s.email; staffRoleInput.value=s.role; staffPhoneInput.value=s.phone; staffNotesInput.value=s.notes||""; };
-    window.deleteStaff = id => { const db=loadDB(); db.staff=db.staff.filter(x=>x.id!==id); saveDB(db); refreshAll(); };
+    window.pickScan = ser => { activeSerial = ser; spcUploadedImage = ""; refreshAll(); };
+    window.editStaff = id => { const s = loadDB().staff.find(x => x.id === id); if(!s)return; staffIdInput.value=s.id; staffNameInput.value=s.name; staffEmailInput.value=s.email; staffRoleInput.value=s.role; staffPhoneInput.value=s.phone; staffNotesInput.value=s.notes||""; };
+    window.deleteStaff = id => { const db = loadDB(); db.staff = db.staff.filter(x => x.id !== id); saveDB(db); refreshAll(); };
     saveStaffBtn.addEventListener("click", () => { const id=(staffIdInput.value.trim()||("STF-"+Math.floor(100+Math.random()*900))).toUpperCase(); if(!staffNameInput.value.trim()||!staffEmailInput.value.trim())return; const db=loadDB(); const rec={id,name:staffNameInput.value.trim(),role:staffRoleInput.value,email:staffEmailInput.value.trim().toLowerCase(),phone:staffPhoneInput.value.trim(),notes:staffNotesInput.value.trim()}; const i=db.staff.findIndex(x=>x.id===id); if(i>=0)db.staff[i]=rec;else db.staff.unshift(rec); saveDB(db); refreshAll(); });
     clearStaffFormBtn.addEventListener("click", () => ["staffIdInput","staffNameInput","staffEmailInput","staffPhoneInput","staffNotesInput"].forEach(id=>document.getElementById(id).value=""));
 
-    spcScanSelect.addEventListener("change", e => { activeSerial=e.target.value; spcUploadedImage=""; refreshAll(); });
-    docScanSelect.addEventListener("change", e => { activeSerial=e.target.value; refreshAll(); });
-    toggleHeatmapBtn.addEventListener("click", () => { heatmapEnabled=!heatmapEnabled; refreshAll(); });
+    spcScanSelect.addEventListener("change", e => { activeSerial = e.target.value; spcUploadedImage = ""; refreshAll(); });
+    docScanSelect.addEventListener("change", e => { activeSerial = e.target.value; refreshAll(); });
 
     saveSpecialistReportBtn.addEventListener("click", () => {
       const db=loadDB(), s=db.scans.find(x=>x.serial===activeSerial); if(!s)return;
       s.patientFile=spcPatFile.value.trim()||s.patientFile; s.patientName=spcPatName.value.trim()||s.patientName; s.phone=spcPatPhone.value.trim()||s.phone; s.nationalId=spcPatNationalId.value.trim()||s.nationalId; s.nationality=spcPatNationality.value.trim()||s.nationality;
-      if(spcUploadedImage)s.image=spcUploadedImage; s.status=spcStatusSelect.value; s.region=spcRegionInput.value.trim(); s.quality=spcQualityInput.value.trim(); s.diagnosis=spcDiagInput.value.trim(); s.specialistNotes=spcNotesInput.value.trim(); s.doctorId=spcDoctorSelect.value; s.patientRequest="sent_to_doctor";
+      if(spcUploadedImage)s.image=spcUploadedImage; s.status=spcStatusSelect.value; s.region=spcRegionInput.value.trim(); s.quality=spcQualityInput.value.trim(); s.diagnosis=spcDiagInput.value.trim(); s.specialistNotes=spcNotesInput.value.trim(); s.doctorId=spcDoctorSelect.value; s.hmX=currentHmX; s.hmY=currentHmY; s.patientRequest="sent_to_doctor";
       spcUploadedImage=""; spcUploadFile.value=""; saveDB(db); refreshAll(); alert("تم التحديث والإرسال للطبيب.");
     });
 
     createSpecialistArchiveBtn.addEventListener("click", () => {
       const db=loadDB(), serial="RAD-"+Math.floor(1000+Math.random()*9000);
-      db.scans.unshift({ serial, patientFile:spcPatFile.value.trim()||("PAT-"+Math.floor(1000+Math.random()*9000)), patientName:spcPatName.value.trim()||"مراجع جديد", nationalId:spcPatNationalId.value.trim()||"-", phone:spcPatPhone.value.trim()||"-", nationality:spcPatNationality.value.trim()||"-", image:spcUploadedImage||"", quality:spcQualityInput.value.trim()||"جودة جيدة", region:spcRegionInput.value.trim()||"غير محدد", status:spcStatusSelect.value, diagnosis:spcDiagInput.value.trim()||"تقرير أولي", specialistNotes:spcNotesInput.value.trim()||"", doctorId:spcDoctorSelect.value||"DOC-101", doctorSignature:"", doctorNotes:"", patientRequest:"sent_to_doctor", smsNotification:"بانتظار الاعتماد" });
+      db.scans.unshift({ serial, patientFile:spcPatFile.value.trim()||("PAT-"+Math.floor(1000+Math.random()*9000)), patientName:spcPatName.value.trim()||"مراجع جديد", nationalId:spcPatNationalId.value.trim()||"-", phone:spcPatPhone.value.trim()||"-", nationality:spcPatNationality.value.trim()||"-", image:spcUploadedImage||"", quality:spcQualityInput.value.trim()||"جودة جيدة", region:spcRegionInput.value.trim()||"غير محدد", status:spcStatusSelect.value, diagnosis:spcDiagInput.value.trim()||"تقرير أولي", specialistNotes:spcNotesInput.value.trim()||"", doctorId:spcDoctorSelect.value||"DOC-101", doctorSignature:"", doctorNotes:"", patientRequest:"sent_to_doctor", smsNotification:"بانتظار الاعتماد", hmX:currentHmX, hmY:currentHmY });
       activeSerial=serial; spcUploadedImage=""; spcUploadFile.value=""; saveDB(db); refreshAll(); alert(`تم الحفظ في الأرشيف: ${serial}`);
     });
 
@@ -491,14 +761,6 @@
     requestDoctorBtn.addEventListener("click", () => doctorPickBox.style.display="block");
     confirmDoctorPickBtn.addEventListener("click", () => { const db=loadDB(), s=db.scans.find(x=>x.serial===activeSerial); if(!s)return; s.doctorId=patientPickDoctor.value; s.patientRequest="requested_doctor"; saveDB(db); refreshAll(); alert("تم إرسال الطلب."); });
 
-    function renderLang(s){
-      const lang=langSelect.value, need=s.status!=="سليم (Normal)";
-      const d={ ar:`النتيجة: ${s.status}. المنطقة: ${s.region}. ${s.diagnosis} ${need?"يُنصح بمراجعة الطبيب.":"سليم."}`, en:`Result: ${s.status}. Region: ${s.region}. ${s.diagnosis}`, fr:`Résultat : ${s.status}. Zone : ${s.region}. ${s.diagnosis}`, af:`Resultaat: ${s.status}. ${s.diagnosis}`, tl:`Resulta: ${s.status}. ${s.diagnosis}`, ur:`نتیجہ: ${s.status}۔ ${s.diagnosis}` };
-      multiLangReport.dir=LANG_META[lang].dir; multiLangReport.textContent=d[lang]||d.ar;
-    }
-    langSelect.addEventListener("change", () => { const s=loadDB().scans.find(x=>x.serial===activeSerial)||loadDB().scans[0]; if(s)renderLang(s); });
-    speakBtn.addEventListener("click", () => { if(!("speechSynthesis"in window))return; speechSynthesis.cancel(); const u=new SpeechSynthesisUtterance(multiLangReport.textContent); u.lang=LANG_META[langSelect.value].voice; speechSynthesis.speak(u); });
-    stopSpeakBtn.addEventListener("click", () => { if("speechSynthesis"in window)speechSynthesis.cancel(); });
     backHomeBtn.addEventListener("click", () => { app.classList.remove("show"); splash.style.display="grid"; });
     logoutBtn.addEventListener("click", () => { session=null; pending=null; goGate(); });
   </script>
